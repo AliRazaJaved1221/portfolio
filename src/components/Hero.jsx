@@ -1,7 +1,6 @@
-import React, { useState } from "react";
-import AnimatedIcon from "./AnimatedIcon";
-import { motion, AnimatePresence } from "framer-motion";
-import { FiArrowDown, FiGithub, FiLinkedin, FiMail, FiPhone, FiCode } from "react-icons/fi";
+import React from "react";
+import { motion } from "framer-motion";
+import { FiArrowUpRight, FiGithub, FiLinkedin, FiMail, FiPhone, FiMapPin } from "react-icons/fi";
 import {
   SiReact,
   SiPython,
@@ -22,7 +21,8 @@ import {
   SiMake,
 } from "react-icons/si";
 import { TbBrandOffice, TbGraph } from "react-icons/tb";
-import { profile } from "../data/portfolioData";
+import { profile, experience } from "../data/portfolioData";
+import TiltCard from "./TiltCard";
 
 // Custom SVG for GoHighLevel (GHL)
 function GhlIcon({ size = 16, color = "currentColor", className = "" }) {
@@ -68,33 +68,6 @@ function FalkorDbIcon({ size = 16, color = "currentColor", className = "" }) {
   );
 }
 
-// Inner orbital satellites (Core Languages & Web)
-const INNER_ORBIT_ICONS = [
-  { label: "React.js", Icon: SiReact, color: "#8b5cf6", angle: 0 },
-  { label: "Python", Icon: SiPython, color: "#ffa759", angle: 90 },
-  { label: "FastAPI", Icon: SiFastapi, color: "#ff6b4a", angle: 180 },
-  { label: "JavaScript", Icon: SiJavascript, color: "#f4883a", angle: 270 },
-];
-
-// Middle orbital satellites (Cloud, DB & Styling)
-const MID_ORBIT_ICONS = [
-  { label: "Firebase", Icon: SiFirebase, color: "#f59e0b", angle: 30 },
-  { label: "Google Cloud", Icon: SiGooglecloud, color: "#60a5fa", angle: 102 },
-  { label: "Tailwind CSS", Icon: SiTailwindcss, color: "#2dd4bf", angle: 174 },
-  { label: "FalkorDB", Icon: FalkorDbIcon, color: "#f43f5e", angle: 246 },
-  { label: "Git", Icon: SiGit, color: "#f97316", angle: 318 },
-];
-
-// Outer orbital satellites (Automation & Productivity)
-const OUTER_ORBIT_ICONS = [
-  { label: "GoHighLevel", Icon: GhlIcon, color: "#22c55e", angle: 15 },
-  { label: "n8n", Icon: SiN8N, color: "#fb7185", angle: 75 },
-  { label: "Make.com", Icon: SiMake, color: "#a685fa", angle: 135 },
-  { label: "Zapier", Icon: SiZapier, color: "#fb923c", angle: 195 },
-  { label: "Airtable", Icon: SiAirtable, color: "#facc15", angle: 255 },
-  { label: "Microsoft Office", Icon: TbBrandOffice, color: "#ea580c", angle: 315 },
-];
-
 // Marquee Row 1: Core Frameworks, Languages & Cloud
 const MARQUEE_ROW_1 = [
   { label: "React.js", Icon: SiReact, color: "#8b5cf6" },
@@ -119,314 +92,198 @@ const MARQUEE_ROW_2 = [
   { label: "Zapier", Icon: SiZapier, color: "#fb923c" },
   { label: "Airtable", Icon: SiAirtable, color: "#facc15" },
   { label: "Git", Icon: SiGit, color: "#f05032" },
-  { label: "GitHub", Icon: SiGithub, color: "#392c58" },
+  { label: "GitHub", Icon: SiGithub, color: "#f7f5ff" },
   { label: "Microsoft Office", Icon: TbBrandOffice, color: "#ea580c" },
   { label: "Cypher Queries", Icon: TbGraph, color: "#2dd4bf" },
 ];
 
+const EASE = [0.22, 1, 0.36, 1];
 const container = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.1, delayChildren: 0.15 } },
+  show: { transition: { staggerChildren: 0.1, delayChildren: 0.25 } },
 };
 const item = {
   hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" } },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
 };
 
-function NameReveal({ text }) {
-  const letters = text.split("");
+// Each word of the headline rises out of a mask, one after another.
+function MaskedWords({ text, className = "", wordClassName = "", delay = 0 }) {
+  const words = text.split(" ");
   return (
-    <span className="inline-block">
-      {letters.map((ch, i) => (
-        <motion.span
-          key={i}
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.5 + i * 0.035, ease: "easeOut" }}
-          className="inline-block"
-        >
-          {ch === " " ? " " : ch}
-        </motion.span>
+    <span className={`inline-block ${className}`}>
+      {words.map((w, i) => (
+        <span key={i} className="inline-block overflow-hidden pb-[0.12em] align-bottom">
+          <motion.span
+            initial={{ y: "110%" }}
+            animate={{ y: "0%" }}
+            transition={{ duration: 0.9, delay: delay + i * 0.08, ease: EASE }}
+            className={`inline-block ${wordClassName}`}
+          >
+            {w}
+            {i < words.length - 1 ? "\u00a0" : ""}
+          </motion.span>
+        </span>
       ))}
     </span>
   );
 }
 
-function OrbitBadge() {
-  const [hoveredTech, setHoveredTech] = useState(null);
-  const [isUniverseHovered, setIsUniverseHovered] = useState(false);
-
-  const isPaused = isUniverseHovered || Boolean(hoveredTech);
-
-  const initials = profile.name
-    .split(" ")
-    .map((n) => n[0])
-    .slice(0, 2)
-    .join("");
+// The hero's 3D element: a code card describing Ali, layered in real CSS
+// 3D space. It tilts toward the mouse on desktop and stays still on
+// phones. Pure CSS transforms, so it runs on the GPU and costs almost
+// nothing compared with a WebGL scene.
+function HeroCard() {
+  const firstName = profile.name.split(" ")[0].toLowerCase();
+  const stack = ["React.js", "FastAPI", "GCP", "FalkorDB"];
+  const line = (n, children) => (
+    <div className="flex gap-4">
+      <span className="w-4 select-none text-right text-fog-500">{n}</span>
+      <span>{children}</span>
+    </div>
+  );
+  const str = (v) => <span className="text-mint-300">"{v}"</span>;
+  const key = (k) => <span className="text-sky-300">{k}</span>;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.85 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-      onMouseEnter={() => setIsUniverseHovered(true)}
-      onMouseLeave={() => {
-        setIsUniverseHovered(false);
-        setHoveredTech(null);
-      }}
-      className="relative mx-auto mb-16 h-40 w-40 xs:h-48 xs:w-48 sm:mb-20 sm:h-64 sm:w-64"
-    >
-      {/* Background Orbit Ring Geometries */}
-      <div className="pointer-events-none absolute inset-0 rounded-full border border-ink-900/10" />
-      <div className="pointer-events-none absolute -inset-4 rounded-full border border-dashed border-violet-500/25 sm:-inset-6" />
-      <div className="pointer-events-none absolute -inset-9 rounded-full border border-dashed border-coral-400/20 sm:-inset-14" />
-      <div className="pointer-events-none absolute -inset-12 rounded-full border border-ink-900/5 sm:-inset-20" />
-
-      {/* Ring 1: Inner Orbit (Core Languages) */}
+    <div className="relative">
+      {/* Back layer for depth */}
       <div
-        className="pointer-events-none absolute -inset-4 animate-spin-slow z-30 sm:-inset-6"
-        style={{
-          animationDuration: "24s",
-          animationPlayState: isPaused ? "paused" : "running",
-        }}
-      >
-        {INNER_ORBIT_ICONS.map((tech) => {
-          const { label, Icon, color, angle } = tech;
-          const rad = (angle * Math.PI) / 180;
-          const x = 50 + 50 * Math.cos(rad);
-          const y = 50 + 50 * Math.sin(rad);
-          const isItemHovered = hoveredTech?.label === label;
-
-          return (
-            <div
-              key={label}
-              className="pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer"
-              style={{ left: `${x}%`, top: `${y}%` }}
-              onMouseEnter={() => setHoveredTech(tech)}
-              onMouseLeave={() => setHoveredTech(null)}
-            >
-              <div
-                data-cursor-hover
-                className={`flex h-7 w-7 items-center justify-center rounded-full glass transition-all duration-200 sm:h-8 sm:w-8 ${
-                  isItemHovered ? "scale-135 border-violet-400" : "hover:scale-125"
-                }`}
-                style={{
-                  boxShadow: isItemHovered ? `0 0 25px ${color}` : `0 0 12px ${color}40`,
-                }}
-              >
-                <Icon size={15} color={color} />
-              </div>
-            </div>
-          );
-        })}
+        aria-hidden="true"
+        className="absolute inset-0 translate-x-4 translate-y-4 rounded-3xl border border-white/5 bg-gradient-to-br from-violet-500/10 to-sky-500/5"
+      />
+      <TiltCard className="rounded-3xl" max={10} depth={40}>
+        <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3.5">
+          <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
+          <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
+          <span className="h-3 w-3 rounded-full bg-[#28c840]" />
+          <span className="ml-3 font-mono text-xs text-fog-400">{firstName}.js</span>
+        </div>
+        <pre className="overflow-x-auto px-5 py-5 font-mono text-[12.5px] leading-7 text-fog-200 sm:text-[13.5px]">
+          {line(1, <><span className="text-violet-300">const</span> {key(firstName)} = {"{"}</>)}
+          {line(2, <>&nbsp;&nbsp;{key("role")}: {str(profile.role)},</>)}
+          {line(3, <>&nbsp;&nbsp;{key("stack")}: [{stack.map((t, i) => <React.Fragment key={t}>{str(t)}{i < stack.length - 1 ? ", " : ""}</React.Fragment>)}],</>)}
+          {line(4, <>&nbsp;&nbsp;{key("focus")}: {str("AI knowledge systems")},</>)}
+          {line(5, <>&nbsp;&nbsp;{key("location")}: {str(profile.location)},</>)}
+          {line(6, <>&nbsp;&nbsp;{key("available")}: <span className="text-peach-300">true</span>,</>)}
+          {line(7, <>{"};"}</>)}
+        </pre>
+      </TiltCard>
+      {/* Floating badge that sits in front of the card */}
+      <div className="absolute -bottom-5 left-6 border border-white/10 flex items-center gap-2 rounded-full bg-night-800 px-4 py-2 font-mono text-[11px] uppercase tracking-wider text-fog-200 shadow-soft">
+        <span className="h-2 w-2 rounded-full bg-mint-400" />
+        {experience[0].role} @ {experience[0].org}
       </div>
+    </div>
+  );
+}
 
-      {/* Ring 2: Middle Orbit (Cloud, DB, Style) — Rotating Counter-Clockwise */}
-      <div
-        className="pointer-events-none absolute -inset-9 animate-spin-reverse-slow z-20 sm:-inset-14"
-        style={{
-          animationDuration: "36s",
-          animationPlayState: isPaused ? "paused" : "running",
-        }}
-      >
-        {MID_ORBIT_ICONS.map((tech) => {
-          const { label, Icon, color, angle } = tech;
-          const rad = (angle * Math.PI) / 180;
-          const x = 50 + 50 * Math.cos(rad);
-          const y = 50 + 50 * Math.sin(rad);
-          const isItemHovered = hoveredTech?.label === label;
-
-          return (
-            <div
-              key={label}
-              className="pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer"
-              style={{ left: `${x}%`, top: `${y}%` }}
-              onMouseEnter={() => setHoveredTech(tech)}
-              onMouseLeave={() => setHoveredTech(null)}
-            >
-              <div
-                data-cursor-hover
-                className={`flex h-7 w-7 items-center justify-center rounded-full glass transition-all duration-200 sm:h-8 sm:w-8 ${
-                  isItemHovered ? "scale-135 border-coral-400" : "hover:scale-125"
-                }`}
-                style={{
-                  boxShadow: isItemHovered ? `0 0 25px ${color}` : `0 0 12px ${color}40`,
-                }}
-              >
-                <Icon size={14} color={color} />
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Ring 3: Outer Orbit (Automation & Tools) */}
-      <div
-        className="pointer-events-none absolute -inset-12 animate-spin-slow z-10 sm:-inset-20"
-        style={{
-          animationDuration: "48s",
-          animationPlayState: isPaused ? "paused" : "running",
-        }}
-      >
-        {OUTER_ORBIT_ICONS.map((tech) => {
-          const { label, Icon, color, angle } = tech;
-          const rad = (angle * Math.PI) / 180;
-          const x = 50 + 50 * Math.cos(rad);
-          const y = 50 + 50 * Math.sin(rad);
-          const isItemHovered = hoveredTech?.label === label;
-
-          return (
-            <div
-              key={label}
-              className="pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer"
-              style={{ left: `${x}%`, top: `${y}%` }}
-              onMouseEnter={() => setHoveredTech(tech)}
-              onMouseLeave={() => setHoveredTech(null)}
-            >
-              <div
-                data-cursor-hover
-                className={`flex h-7 w-7 items-center justify-center rounded-full glass transition-all duration-200 sm:h-8 sm:w-8 ${
-                  isItemHovered ? "scale-135 border-mint-400" : "hover:scale-125"
-                }`}
-                style={{
-                  boxShadow: isItemHovered ? `0 0 25px ${color}` : `0 0 12px ${color}40`,
-                }}
-              >
-                <Icon size={14} color={color} />
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Center Avatar Badge - Text only visible in center circle */}
-      <div className="absolute inset-5 flex items-center justify-center rounded-full bg-gradient-primary shadow-glow-violet sm:inset-6 overflow-hidden z-40">
-        <AnimatePresence mode="wait">
-          {hoveredTech ? (
-            <motion.div
-              key={hoveredTech.label}
-              initial={{ opacity: 0, scale: 0.7 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.7 }}
-              transition={{ duration: 0.2 }}
-              className="flex flex-col items-center justify-center p-3 text-center"
-            >
-              <hoveredTech.Icon size={32} color="#ffffff" />
-              <span className="mt-1.5 max-w-[120px] font-display text-xs font-bold uppercase tracking-wider text-white sm:text-sm leading-tight">
-                {hoveredTech.label}
-              </span>
-            </motion.div>
-          ) : (
-            <motion.span
-              key="initials"
-              initial={{ opacity: 0, scale: 0.7 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.7 }}
-              transition={{ duration: 0.2 }}
-              className="font-display text-3xl font-bold tracking-wider text-white sm:text-4xl"
-            >
-              {initials}
-            </motion.span>
-          )}
-        </AnimatePresence>
-      </div>
-    </motion.div>
+function MarqueeRow({ items, reverse = false }) {
+  return (
+    <div className={`flex w-max gap-4 will-change-transform sm:gap-6 ${reverse ? "animate-marquee-reverse" : "animate-marquee"}`}>
+      {[...items, ...items].map(({ label, Icon, color }, i) => (
+        <div
+          key={`${label}-${i}`}
+          className="glass-chip flex items-center gap-2 rounded-full px-3.5 py-1.5 text-fog-300 transition-colors hover:text-fog-50"
+        >
+          <Icon size={15} color={color} />
+          <span className="font-mono text-[11px] uppercase tracking-wider">{label}</span>
+        </div>
+      ))}
+    </div>
   );
 }
 
 export default function Hero() {
+  const firstName = profile.name.split(" ")[0];
+
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen flex-col items-center justify-center overflow-x-hidden px-4 pt-32 pb-20 text-center sm:px-6 sm:pt-40 sm:pb-24"
+      className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden pt-28 pb-10 sm:pt-32"
     >
-      <motion.div variants={container} initial="hidden" animate="show" className="max-w-3xl">
-        <motion.div variants={item}>
-          <OrbitBadge />
-          {/* Small animated code glyph floating below the orbit */}
-          <div className="mx-auto -mt-4 flex justify-center opacity-70">
-            <AnimatedIcon icon={FiCode} variant="float" size={28} color="#8b5cf6" />
-          </div>
-        </motion.div>
-
-        <motion.span
-          variants={item}
-          className="mb-6 inline-flex items-center gap-2 rounded-full border border-ink-900/10 bg-white/50 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.2em] text-ink-700 backdrop-blur-sm"
+      <div className="container grid items-center gap-10 lg:grid-cols-12">
+        <motion.div
+          variants={container}
+          initial="hidden"
+          animate="show"
+          className="text-center lg:col-span-7 lg:text-left"
         >
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-coral-500" />
-          Available for new work
-        </motion.span>
+          <motion.div
+            variants={item}
+            className="glass-chip mb-7 inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.22em] text-fog-200"
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-mint-400" />
+            </span>
+            Available for new work
+          </motion.div>
 
-        <motion.h1
-          variants={item}
-          className="font-display text-3xl font-semibold leading-tight text-ink-900 xs:text-4xl sm:text-6xl"
+          <h1 className="font-display text-[2.6rem] font-bold leading-[1.02] tracking-tight text-fog-50 xs:text-5xl sm:text-6xl xl:text-7xl">
+            <MaskedWords text={`Hi, I'm ${firstName}.`} delay={0.35} />
+            <br />
+            <MaskedWords text={profile.role} delay={0.6} wordClassName="text-gradient-animated" />
+          </h1>
+
+          <motion.p variants={item} className="mx-auto mt-7 max-w-xl text-base leading-relaxed text-fog-300 sm:text-lg lg:mx-0">
+            {profile.tagline}
+          </motion.p>
+
+          <motion.div variants={item} className="mt-9 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+            <a href="#projects" data-cursor-hover className="btn-primary">
+              <span className="flex items-center gap-2">
+                View my work <FiArrowUpRight />
+              </span>
+            </a>
+            <a href="#contact" data-cursor-hover className="btn-secondary">
+              <span>Get in touch</span>
+            </a>
+          </motion.div>
+
+          <motion.div
+            variants={item}
+            className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-fog-300 lg:justify-start"
+          >
+            <div className="flex items-center gap-4 text-xl">
+              <a href={profile.socials.github} target="_blank" rel="noreferrer" data-cursor-hover aria-label="GitHub" className="transition-all hover:-translate-y-0.5 hover:text-violet-300">
+                <FiGithub />
+              </a>
+              <a href={profile.socials.linkedin} target="_blank" rel="noreferrer" data-cursor-hover aria-label="LinkedIn" className="transition-all hover:-translate-y-0.5 hover:text-mint-300">
+                <FiLinkedin />
+              </a>
+              <a href={`mailto:${profile.email}`} data-cursor-hover aria-label="Email" className="transition-all hover:-translate-y-0.5 hover:text-coral-300">
+                <FiMail />
+              </a>
+              <a href={`tel:${profile.phone}`} data-cursor-hover aria-label="Phone" className="transition-all hover:-translate-y-0.5 hover:text-peach-300">
+                <FiPhone />
+              </a>
+            </div>
+            <span className="hidden h-4 w-px bg-white/15 sm:block" />
+            <span className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider">
+              <FiMapPin className="text-coral-400" /> {profile.location}
+            </span>
+          </motion.div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.5, ease: EASE }}
+          className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none"
         >
-          <NameReveal text={`Hi, I'm ${profile.name.split(" ")[0]}`} />
-          <br />
-          <span className="text-gradient-animated">{profile.role}</span>
-        </motion.h1>
-
-        <motion.p variants={item} className="mx-auto mt-6 max-w-2xl text-base text-ink-700 sm:text-lg">
-          {profile.tagline}
-        </motion.p>
-
-        <motion.div variants={item} className="mt-10 flex flex-wrap items-center justify-center gap-4">
-          <a href="#projects" data-cursor-hover className="btn-primary">
-            <span>View my work</span>
-          </a>
-          <a href="#contact" data-cursor-hover className="btn-secondary">
-            <span>Get in touch</span>
-          </a>
+          <HeroCard />
         </motion.div>
+      </div>
 
-        <motion.div variants={item} className="mt-10 flex items-center justify-center gap-5 text-xl text-ink-700">
-          <a href={profile.socials.github} data-cursor-hover aria-label="GitHub" className="transition-colors hover:text-violet-500">
-            <FiGithub />
-          </a>
-          <a href={profile.socials.linkedin} data-cursor-hover aria-label="LinkedIn" className="transition-colors hover:text-mint-500">
-            <FiLinkedin />
-          </a>
-          <a href={`mailto:${profile.email}`} data-cursor-hover aria-label="Email" className="transition-colors hover:text-coral-500">
-            <FiMail />
-          </a>
-          <a href={`tel:${profile.phone}`} data-cursor-hover aria-label="Phone" className="transition-colors hover:text-ink-900">
-            <FiPhone />
-          </a>
-        </motion.div>
-      </motion.div>
-
-      {/* Dual Marquee Tech Streams */}
+      {/* Dual marquee tech streams */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 0.8 }}
-        className="mt-16 flex w-full max-w-5xl flex-col gap-4 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_15%,black_85%,transparent)]"
+        transition={{ delay: 1.3, duration: 1 }}
+        className="mt-16 flex w-full flex-col gap-3 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)] sm:mt-20"
       >
-        {/* Stream 1: Core Frameworks & Cloud (Leftwards) */}
-        <div className="flex w-max animate-marquee gap-6 sm:gap-8">
-          {[...MARQUEE_ROW_1, ...MARQUEE_ROW_1].map(({ label, Icon, color }, i) => (
-            <div
-              key={`row1-${i}`}
-              className="glass flex items-center gap-2 rounded-full px-3.5 py-1.5 text-ink-700 transition-colors hover:text-ink-900"
-            >
-              <Icon size={16} color={color} />
-              <span className="font-mono text-xs uppercase tracking-wider">{label}</span>
-            </div>
-          ))}
-        </div>
-
-        {/* Stream 2: Automation, Workflows & Tools (Rightwards) */}
-        <div className="flex w-max animate-marquee-reverse gap-6 sm:gap-8">
-          {[...MARQUEE_ROW_2, ...MARQUEE_ROW_2].map(({ label, Icon, color }, i) => (
-            <div
-              key={`row2-${i}`}
-              className="glass flex items-center gap-2 rounded-full px-3.5 py-1.5 text-ink-700 transition-colors hover:text-ink-900"
-            >
-              <Icon size={16} color={color} />
-              <span className="font-mono text-xs uppercase tracking-wider">{label}</span>
-            </div>
-          ))}
-        </div>
+        <MarqueeRow items={MARQUEE_ROW_1} />
+        <MarqueeRow items={MARQUEE_ROW_2} reverse />
       </motion.div>
 
       <motion.a
@@ -435,13 +292,13 @@ export default function Hero() {
         aria-label="Scroll to about section"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.3, duration: 0.8 }}
-        className="mt-12 flex flex-col items-center gap-2 text-ink-700"
+        transition={{ delay: 1.6, duration: 0.8 }}
+        className="mx-auto mt-10 flex flex-col items-center gap-2 text-fog-400 transition-colors hover:text-fog-50"
       >
         <span className="font-mono text-[10px] uppercase tracking-[0.3em]">Scroll</span>
-        <motion.span animate={{ y: [0, 8, 0] }} transition={{ duration: 1.8, repeat: Infinity }}>
-          <FiArrowDown />
-        </motion.span>
+        <span className="flex h-9 w-5 justify-center rounded-full border border-white/20 pt-1.5">
+          <span className="h-1.5 w-1 animate-scroll-dot rounded-full bg-fog-200" />
+        </span>
       </motion.a>
     </section>
   );

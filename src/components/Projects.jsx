@@ -1,5 +1,5 @@
-import React, { useRef } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import React from "react";
+import { motion } from "framer-motion";
 import {
   FiZap,
   FiDatabase,
@@ -10,6 +10,7 @@ import {
 } from "react-icons/fi";
 import SectionHeading from "./SectionHeading";
 import AnimatedIcon from "./AnimatedIcon";
+import TiltCard from "./TiltCard";
 import { popUp } from "../lib/motion";
 import { projects } from "../data/portfolioData";
 
@@ -26,79 +27,55 @@ const PROJECT_ICON_BY_TITLE = {
 const DEFAULT_PROJECT_ICON = { icon: FiCpu, variant: "float" };
 
 function ProjectCard({ project, index }) {
-  const ref = useRef(null);
-  const mx = useMotionValue(0.5);
-  const my = useMotionValue(0.5);
-  const rotateX = useSpring(useTransform(my, [0, 1], [8, -8]), { stiffness: 200, damping: 20 });
-  const rotateY = useSpring(useTransform(mx, [0, 1], [-8, 8]), { stiffness: 200, damping: 20 });
-
-  function handleMouseMove(e) {
-    const rect = ref.current.getBoundingClientRect();
-    mx.set((e.clientX - rect.left) / rect.width);
-    my.set((e.clientY - rect.top) / rect.height);
-  }
-  function handleMouseLeave() {
-    mx.set(0.5);
-    my.set(0.5);
-  }
-
   const { icon: ProjectIcon, variant } = PROJECT_ICON_BY_TITLE[project.title] || DEFAULT_PROJECT_ICON;
+  const number = String(index + 1).padStart(2, "0");
 
   return (
     <motion.div
       variants={popUp(index)}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, amount: 0.3 }}
-      style={{ perspective: 1000 }}
+      viewport={{ once: true, amount: 0.25 }}
       className="h-full"
     >
-      <motion.div
-        ref={ref}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-        className="glass group relative flex h-full flex-col overflow-hidden rounded-3xl p-7 transition-shadow hover:shadow-glow-violet"
-      >
-        <div
-          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-          style={{
-            background:
-              "radial-gradient(400px circle at var(--x,50%) var(--y,50%), rgba(139,92,246,0.14), transparent 60%)",
-          }}
-        />
-        <div className="relative flex flex-1 flex-col" style={{ transform: "translateZ(30px)" }}>
-          <div className="mb-4 flex items-center gap-3">
-            {/* Animated icon — plays continuously */}
-            <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-violet-500/10 text-violet-600">
-              <AnimatedIcon icon={ProjectIcon} variant={variant} size={20} color="currentColor" />
+      <TiltCard className="rounded-3xl p-7 sm:p-8">
+        <div className="flex h-full flex-col">
+          <div className="mb-5 flex items-start justify-between gap-4">
+            <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-gradient-primary shadow-glow-violet">
+              <AnimatedIcon icon={ProjectIcon} variant={variant} size={22} color="#ffffff" />
             </div>
-            <h3 className="font-display text-xl font-semibold text-ink-900">
-              {project.title}
-            </h3>
+            <span
+              className="font-display text-5xl font-bold leading-none text-transparent transition-colors duration-500 group-hover:text-white/5"
+              style={{ WebkitTextStroke: "1px rgba(255,255,255,0.14)" }}
+            >
+              {number}
+            </span>
           </div>
-          <p className="text-sm leading-relaxed text-smoke">{project.description}</p>
-          <div className="mt-auto flex flex-wrap gap-2 pt-5">
+          <h3 className="font-display text-xl font-semibold tracking-tight text-fog-50 sm:text-2xl">
+            {project.title}
+          </h3>
+          <p className="mt-3 text-sm leading-relaxed text-fog-300">{project.description}</p>
+          <div className="mt-auto flex flex-wrap gap-2 pt-6">
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full border border-ink-900/10 bg-white/40 px-3 py-1 font-mono text-[11px] text-smoke"
+                className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[11px] text-fog-200 transition-colors group-hover:border-violet-400/30"
               >
                 {tag}
               </span>
             ))}
           </div>
         </div>
-      </motion.div>
+      </TiltCard>
     </motion.div>
   );
 }
 
 export default function Projects() {
   return (
-    <section id="projects" className="container py-20 sm:py-28">
+    <section id="projects" className="container py-24 sm:py-32">
       <SectionHeading eyebrow="Built things // 03" title="Selected Projects" />
-      <div className="mt-12 grid gap-6 md:grid-cols-2">
+      <div className="mt-14 grid gap-6 md:grid-cols-2">
         {projects.map((project, i) => (
           <ProjectCard key={project.title} project={project} index={i} />
         ))}

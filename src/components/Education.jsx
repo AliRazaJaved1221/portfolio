@@ -8,7 +8,7 @@ import { education } from "../data/portfolioData";
 
 export default function Education() {
   return (
-    <section id="education" className="container py-20 sm:py-28">
+    <section id="education" className="container py-24 sm:py-32">
       <SectionHeading eyebrow="Roots // 05" title="Education" />
 
       <div className="mt-12 space-y-4">
@@ -25,11 +25,11 @@ export default function Education() {
               <AnimatedIcon icon={GiGraduateCap} variant="bounce" size={32} color="#ffffff" />
             </div>
             <div>
-              <p className="font-mono text-xs uppercase tracking-wider text-violet-600">{ed.date}</p>
-              <h3 className="mt-1 font-display text-lg font-semibold text-ink-900">
+              <p className="font-mono text-xs uppercase tracking-wider text-violet-300">{ed.date}</p>
+              <h3 className="mt-1 font-display text-lg font-semibold text-fog-50">
                 {ed.degree}
               </h3>
-              <p className="text-smoke">{ed.org}</p>
+              <p className="text-fog-300">{ed.org}</p>
             </div>
           </motion.div>
         ))}
