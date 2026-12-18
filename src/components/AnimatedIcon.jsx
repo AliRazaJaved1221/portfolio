@@ -1,9 +1,10 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
-// Small looping micro-animations applied to icons throughout the site —
-// a dependable, no-network replacement for the old remote Lottie files.
-// Pick a variant that matches what the icon represents.
+// Small micro-animations applied to icons throughout the site. Each one
+// plays once when the icon scrolls into view and again on hover, rather
+// than looping forever: dozens of endless loops kept phones busy on every
+// frame. Pick a variant that matches what the icon represents.
 const VARIANTS = {
   float: {
     animate: { y: [0, -7, 0] },
@@ -66,11 +67,16 @@ export default function AnimatedIcon({
   const reduced = useReducedMotion();
   const cfg = VARIANTS[variant] || VARIANTS.float;
 
+  // Same keyframes, played once instead of repeating.
+  const { repeat, repeatDelay, ...once } = cfg.transition;
+
   const inner = (
     <motion.span
       className={`inline-flex ${className}`}
-      animate={reduced ? undefined : cfg.animate}
-      transition={reduced ? undefined : cfg.transition}
+      whileInView={reduced ? undefined : cfg.animate}
+      whileHover={reduced ? undefined : cfg.animate}
+      viewport={{ once: true, amount: 0.8 }}
+      transition={reduced ? undefined : once}
     >
       {Icon ? <Icon size={size} color={color} /> : <span style={{ fontSize: size, lineHeight: 1 }}>{emoji}</span>}
     </motion.span>

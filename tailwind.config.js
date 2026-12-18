@@ -30,28 +30,32 @@ module.exports = {
     },
     extend: {
       fontFamily: {
-        display: ["'Poppins'", "sans-serif"],
+        display: ["'Space Grotesk'", "'Poppins'", "sans-serif"],
         sans: ["Inter", "sans-serif"],
         mono: ["'JetBrains Mono'", "monospace"],
       },
       colors: {
-        // Warm paper tones — the light base the mesh blobs float on
-        cream: {
-          50: "#fffdf9",
-          100: "#fdf7ee",
-          200: "#f9ecdb",
-          300: "#f3e0c9",
+        // Deep night tones: the dark stage the 3D scene floats on
+        // Neutral graphite tones: a calm, professional dark base
+        night: {
+          950: "#08090d",
+          900: "#0d0f15",
+          800: "#13161e",
+          700: "#1b1f2a",
+          600: "#262b38",
         },
-        // Dark, ink-y text tones (replaces the old bright-on-dark "starlight")
-        ink: {
-          900: "#1c1330",
-          800: "#2a2044",
-          700: "#392c58",
-          500: "#5b4d78",
+        // Cool light text tones
+        fog: {
+          50: "#f5f7fb",
+          100: "#e6e9f0",
+          200: "#c9ceda",
+          300: "#a3aabb",
+          400: "#848b9e",
+          500: "#646b7e",
         },
-        smoke: "#726a8a",
-        // Accents — violet (primary), coral (energy), peach (warmth), mint (spark)
+        // Accents: violet (primary), coral (energy), peach (warmth), mint (spark)
         violet: {
+          200: "#ddd3fe",
           300: "#c9b8fb",
           400: "#a685fa",
           500: "#8b5cf6",
@@ -70,6 +74,7 @@ module.exports = {
           600: "#f4883a",
         },
         mint: {
+          200: "#ccfbf1",
           300: "#a7f3e6",
           400: "#5eead4",
           500: "#2dd4bf",
@@ -77,21 +82,21 @@ module.exports = {
         },
       },
       backgroundImage: {
-        "gradient-radial": "radial-gradient(circle at 15% 15%, rgba(139,92,246,0.14) 0%, transparent 55%)",
-        "gradient-primary": "linear-gradient(135deg, #8b5cf6 0%, #ff6b4a 55%, #ffa759 100%)",
+        "gradient-primary": "linear-gradient(135deg, #7c3aed 0%, #6366f1 50%, #0ea5e9 100%)",
+        "gradient-cool": "linear-gradient(135deg, #8b5cf6 0%, #2dd4bf 100%)",
         "gradient-warm": "linear-gradient(135deg, #ff8a69 0%, #ffa759 100%)",
-        "gradient-canvas": "linear-gradient(180deg, #fffaf3 0%, #fdf3ec 45%, #fdeef3 100%)",
       },
       boxShadow: {
-        glow: "0 10px 40px rgba(139,92,246,0.22)",
-        "glow-violet": "0 10px 40px rgba(139,92,246,0.28)",
-        "glow-coral": "0 10px 40px rgba(255,107,74,0.28)",
-        "glow-mint": "0 10px 40px rgba(45,212,191,0.28)",
-        soft: "0 10px 34px rgba(70,45,110,0.10)",
-        "soft-lg": "0 24px 60px rgba(70,45,110,0.14)",
+        glow: "0 8px 30px rgba(99,102,241,0.25)",
+        "glow-violet": "0 8px 30px rgba(99,102,241,0.30)",
+        "glow-coral": "0 10px 40px rgba(255,107,74,0.35)",
+        "glow-mint": "0 10px 40px rgba(45,212,191,0.32)",
+        soft: "0 10px 34px rgba(0,0,0,0.35)",
+        "soft-lg": "0 24px 60px rgba(0,0,0,0.45)",
       },
       animation: {
         marquee: "marquee 32s linear infinite",
+        "scroll-dot": "scrollDot 1.8s ease-in-out infinite",
         "marquee-reverse": "marqueeReverse 32s linear infinite",
         float: "float 6s ease-in-out infinite",
         "float-slow": "float 10s ease-in-out infinite",
@@ -111,6 +116,10 @@ module.exports = {
         "bounce-in": "bounceIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards",
       },
       keyframes: {
+        scrollDot: {
+          "0%, 100%": { transform: "translateY(0)", opacity: "1" },
+          "50%": { transform: "translateY(10px)", opacity: "0.2" },
+        },
         gradientShift: {
           "0%, 100%": { backgroundPosition: "0% 50%" },
           "50%": { backgroundPosition: "100% 50%" },
