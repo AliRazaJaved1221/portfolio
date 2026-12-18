@@ -12,7 +12,7 @@ export default function About() {
     <section id="about" className="container py-24 sm:py-32">
       <SectionHeading eyebrow="Say hello // 01" title="About" />
 
-      <div className="mt-12 grid gap-10 md:grid-cols-5">
+      <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-5">
         {/* Bio Text */}
         <motion.div
           variants={popUp(0)}

@@ -30,6 +30,8 @@ body {
   color: #d4cee9;
   font-family: "Inter", sans-serif;
   overflow-x: hidden;
+  /* clip never creates a scroll container, so it can't break Lenis or sticky. */
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;

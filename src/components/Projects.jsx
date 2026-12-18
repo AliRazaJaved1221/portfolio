@@ -75,7 +75,7 @@ export default function Projects() {
   return (
     <section id="projects" className="container py-24 sm:py-32">
       <SectionHeading eyebrow="Built things // 03" title="Selected Projects" />
-      <div className="mt-14 grid gap-6 md:grid-cols-2">
+      <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
         {projects.map((project, i) => (
           <ProjectCard key={project.title} project={project} index={i} />
         ))}

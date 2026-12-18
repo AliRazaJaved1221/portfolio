@@ -137,9 +137,9 @@ function HeroCard() {
   const firstName = profile.name.split(" ")[0].toLowerCase();
   const stack = ["React.js", "FastAPI", "GCP", "FalkorDB"];
   const line = (n, children) => (
-    <div className="flex gap-4">
-      <span className="w-4 select-none text-right text-fog-500">{n}</span>
-      <span>{children}</span>
+    <div className="flex gap-3 sm:gap-4">
+      <span className="w-4 shrink-0 select-none text-right text-fog-500">{n}</span>
+      <span className="min-w-0">{children}</span>
     </div>
   );
   const str = (v) => <span className="text-mint-300">"{v}"</span>;
@@ -150,7 +150,7 @@ function HeroCard() {
       {/* Back layer for depth */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 translate-x-4 translate-y-4 rounded-3xl border border-white/5 bg-gradient-to-br from-violet-500/10 to-sky-500/5"
+        className="absolute inset-0 translate-x-2 translate-y-2 rounded-3xl sm:translate-x-4 sm:translate-y-4 border border-white/5 bg-gradient-to-br from-violet-500/10 to-sky-500/5"
       />
       <TiltCard className="rounded-3xl" max={10} depth={40}>
         <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3.5">
@@ -159,7 +159,8 @@ function HeroCard() {
           <span className="h-3 w-3 rounded-full bg-[#28c840]" />
           <span className="ml-3 font-mono text-xs text-fog-400">{firstName}.js</span>
         </div>
-        <pre className="overflow-x-auto px-5 py-5 font-mono text-[12.5px] leading-7 text-fog-200 sm:text-[13.5px]">
+        {/* On phones long lines wrap inside the card instead of pushing the page wider. */}
+        <pre className="whitespace-pre-wrap break-words px-4 py-5 font-mono text-[12px] leading-6 text-fog-200 sm:overflow-x-auto sm:whitespace-pre sm:px-5 sm:text-[13.5px] sm:leading-7">
           {line(1, <><span className="text-violet-300">const</span> {key(firstName)} = {"{"}</>)}
           {line(2, <>&nbsp;&nbsp;{key("role")}: {str(profile.role)},</>)}
           {line(3, <>&nbsp;&nbsp;{key("stack")}: [{stack.map((t, i) => <React.Fragment key={t}>{str(t)}{i < stack.length - 1 ? ", " : ""}</React.Fragment>)}],</>)}
@@ -170,9 +171,9 @@ function HeroCard() {
         </pre>
       </TiltCard>
       {/* Floating badge that sits in front of the card */}
-      <div className="absolute -bottom-5 left-6 border border-white/10 flex items-center gap-2 rounded-full bg-night-800 px-4 py-2 font-mono text-[11px] uppercase tracking-wider text-fog-200 shadow-soft">
-        <span className="h-2 w-2 rounded-full bg-mint-400" />
-        {experience[0].role} @ {experience[0].org}
+      <div className="absolute -bottom-5 left-4 flex max-w-[calc(100%-2rem)] items-center gap-2 rounded-full border border-white/10 bg-night-800 px-4 py-2 font-mono text-[10px] uppercase tracking-wider sm:left-6 sm:text-[11px] text-fog-200 shadow-soft">
+        <span className="h-2 w-2 shrink-0 rounded-full bg-mint-400" />
+        <span className="truncate">{experience[0].role} @ {experience[0].org}</span>
       </div>
     </div>
   );
@@ -200,14 +201,14 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden pt-28 pb-10 sm:pt-32"
+      className="relative flex min-h-[100svh] flex-col justify-start overflow-hidden pt-28 pb-10 sm:pt-32 lg:justify-center"
     >
-      <div className="container grid items-center gap-10 lg:grid-cols-12">
+      <div className="container grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
         <motion.div
           variants={container}
           initial="hidden"
           animate="show"
-          className="text-center lg:col-span-7 lg:text-left"
+          className="min-w-0 text-center lg:col-span-7 lg:text-left"
         >
           <motion.div
             variants={item}
@@ -219,17 +220,17 @@ export default function Hero() {
             Available for new work
           </motion.div>
 
-          <h1 className="font-display text-[2.6rem] font-bold leading-[1.02] tracking-tight text-fog-50 xs:text-5xl sm:text-6xl xl:text-7xl">
+          <h1 className="font-display text-[clamp(2.15rem,10.5vw,2.6rem)] font-bold leading-[1.05] tracking-tight text-fog-50 xs:text-5xl sm:text-6xl xl:text-7xl">
             <MaskedWords text={`Hi, I'm ${firstName}.`} delay={0.35} />
             <br />
             <MaskedWords text={profile.role} delay={0.6} wordClassName="text-gradient-animated" />
           </h1>
 
-          <motion.p variants={item} className="mx-auto mt-7 max-w-xl text-base leading-relaxed text-fog-300 sm:text-lg lg:mx-0">
+          <motion.p variants={item} className="mx-auto mt-6 max-w-xl text-[15px] leading-relaxed sm:mt-7 sm:text-base text-fog-300 sm:text-lg lg:mx-0">
             {profile.tagline}
           </motion.p>
 
-          <motion.div variants={item} className="mt-9 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+          <motion.div variants={item} className="mt-8 flex flex-col items-stretch gap-3 xs:flex-row xs:flex-wrap xs:items-center xs:justify-center sm:mt-9 sm:gap-4 lg:justify-start">
             <a href="#projects" data-cursor-hover className="btn-primary">
               <span className="flex items-center gap-2">
                 View my work <FiArrowUpRight />
@@ -259,7 +260,7 @@ export default function Hero() {
               </a>
             </div>
             <span className="hidden h-4 w-px bg-white/15 sm:block" />
-            <span className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider">
+            <span className="flex items-center gap-1.5 text-center font-mono text-xs uppercase tracking-wider">
               <FiMapPin className="text-coral-400" /> {profile.location}
             </span>
           </motion.div>
@@ -269,7 +270,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.5, ease: EASE }}
-          className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none"
+          className="mx-auto w-full min-w-0 max-w-md lg:col-span-5 lg:max-w-none"
         >
           <HeroCard />
         </motion.div>
@@ -280,7 +281,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.3, duration: 1 }}
-        className="mt-16 flex w-full flex-col gap-3 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)] sm:mt-20"
+        className="mt-14 flex w-full max-w-full flex-col gap-3 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)] sm:mt-20"
       >
         <MarqueeRow items={MARQUEE_ROW_1} />
         <MarqueeRow items={MARQUEE_ROW_2} reverse />

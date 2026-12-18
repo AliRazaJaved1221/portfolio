@@ -9,7 +9,7 @@ export default function Footer() {
       <div className="flex items-center gap-2">
         <AnimatedIcon icon={FiHeart} variant="heartbeat" size={16} color="#ff6b4a" />
         <p>
-          © {new Date().getFullYear()} {profile.name}. Built with React, Three.js &amp; Tailwind.
+          © {new Date().getFullYear()} {profile.name}. Built with React &amp; Tailwind.
         </p>
       </div>
       <a

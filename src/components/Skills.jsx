@@ -20,7 +20,7 @@ export default function Skills() {
     <section id="skills" className="container py-24 sm:py-32">
       <SectionHeading eyebrow="Toolbelt // 02" title="Skills" />
 
-      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {skillGroups.map((group, gi) => {
           const meta = CATEGORY_META[group.category] || { icon: FiCode, variant: "float" };
           return (
