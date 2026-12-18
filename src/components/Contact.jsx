@@ -71,7 +71,7 @@ export default function Contact() {
           className="glass card-hover space-y-4 rounded-3xl p-6 sm:p-7 md:col-span-3"
         >
           <div>
-            <label htmlFor="contact-name" className="mb-1.5 block font-mono text-xs uppercase tracking-wide text-smoke">
+            <label htmlFor="contact-name" className="mb-1.5 block font-mono text-xs uppercase tracking-wide text-fog-300">
               Name
             </label>
             <input
@@ -81,15 +81,15 @@ export default function Contact() {
               onChange={handleChange}
               disabled={isSending}
               aria-invalid={Boolean(errors.name)}
-              className={`w-full rounded-xl border bg-white/50 px-4 py-2.5 text-ink-900 placeholder:text-smoke/50 transition-colors focus:outline-none disabled:opacity-50 ${
-                errors.name ? "border-red-400/70 focus:border-red-400" : "border-ink-900/10 focus:border-violet-400"
+              className={`w-full rounded-xl border bg-white/[0.04] px-4 py-2.5 text-fog-50 placeholder:text-fog-500 transition-colors focus:outline-none disabled:opacity-50 ${
+                errors.name ? "border-red-400/70 focus:border-red-400" : "border-white/10 focus:border-violet-400"
               }`}
               placeholder="Ada Lovelace"
             />
-            {errors.name && <p className="mt-1.5 text-xs text-red-500">{errors.name}</p>}
+            {errors.name && <p className="mt-1.5 text-xs text-red-400">{errors.name}</p>}
           </div>
           <div>
-            <label htmlFor="contact-email" className="mb-1.5 block font-mono text-xs uppercase tracking-wide text-smoke">
+            <label htmlFor="contact-email" className="mb-1.5 block font-mono text-xs uppercase tracking-wide text-fog-300">
               Email
             </label>
             <input
@@ -100,15 +100,15 @@ export default function Contact() {
               onChange={handleChange}
               disabled={isSending}
               aria-invalid={Boolean(errors.email)}
-              className={`w-full rounded-xl border bg-white/50 px-4 py-2.5 text-ink-900 placeholder:text-smoke/50 transition-colors focus:outline-none disabled:opacity-50 ${
-                errors.email ? "border-red-400/70 focus:border-red-400" : "border-ink-900/10 focus:border-violet-400"
+              className={`w-full rounded-xl border bg-white/[0.04] px-4 py-2.5 text-fog-50 placeholder:text-fog-500 transition-colors focus:outline-none disabled:opacity-50 ${
+                errors.email ? "border-red-400/70 focus:border-red-400" : "border-white/10 focus:border-violet-400"
               }`}
               placeholder="ada@example.com"
             />
-            {errors.email && <p className="mt-1.5 text-xs text-red-500">{errors.email}</p>}
+            {errors.email && <p className="mt-1.5 text-xs text-red-400">{errors.email}</p>}
           </div>
           <div>
-            <label htmlFor="contact-message" className="mb-1.5 block font-mono text-xs uppercase tracking-wide text-smoke">
+            <label htmlFor="contact-message" className="mb-1.5 block font-mono text-xs uppercase tracking-wide text-fog-300">
               Message
             </label>
             <textarea
@@ -119,12 +119,12 @@ export default function Contact() {
               onChange={handleChange}
               disabled={isSending}
               aria-invalid={Boolean(errors.message)}
-              className={`w-full resize-none rounded-xl border bg-white/50 px-4 py-2.5 text-ink-900 placeholder:text-smoke/50 transition-colors focus:outline-none disabled:opacity-50 ${
-                errors.message ? "border-red-400/70 focus:border-red-400" : "border-ink-900/10 focus:border-violet-400"
+              className={`w-full resize-none rounded-xl border bg-white/[0.04] px-4 py-2.5 text-fog-50 placeholder:text-fog-500 transition-colors focus:outline-none disabled:opacity-50 ${
+                errors.message ? "border-red-400/70 focus:border-red-400" : "border-white/10 focus:border-violet-400"
               }`}
               placeholder="Let's build something."
             />
-            {errors.message && <p className="mt-1.5 text-xs text-red-500">{errors.message}</p>}
+            {errors.message && <p className="mt-1.5 text-xs text-red-400">{errors.message}</p>}
           </div>
 
           <button
@@ -153,7 +153,7 @@ export default function Contact() {
                 initial={{ opacity: 0, y: -6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
-                className="flex items-center gap-2 rounded-xl border border-mint-400/30 bg-mint-400/10 px-4 py-3 text-sm text-mint-600"
+                className="flex items-center gap-2 rounded-xl border border-mint-400/30 bg-mint-400/10 px-4 py-3 text-sm text-mint-300"
               >
                 <FiCheckCircle className="shrink-0" />
                 Your email app should now be open with the message ready — hit send there and I'll get back to you soon.
@@ -165,7 +165,7 @@ export default function Contact() {
                 initial={{ opacity: 0, y: -6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
-                className="flex items-center gap-2 rounded-xl border border-red-400/30 bg-red-400/10 px-4 py-3 text-sm text-red-500"
+                className="flex items-center gap-2 rounded-xl border border-red-400/30 bg-red-400/10 px-4 py-3 text-sm text-red-400"
               >
                 <FiAlertCircle className="shrink-0" />
                 Something went wrong. Please email me directly at {profile.email}.
@@ -183,40 +183,40 @@ export default function Contact() {
         >
           <div>
             <div className="flex items-center gap-2">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/10 text-violet-600">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/15 text-violet-300">
                 <AnimatedIcon icon={FiPhoneCall} variant="wiggle" size={18} color="currentColor" />
               </div>
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-violet-600">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-violet-300">
                 Direct line
               </p>
             </div>
             <a
               href={`mailto:${profile.email}`}
               data-cursor-hover
-              className="mt-2 block break-words font-display text-lg text-ink-900 hover:text-violet-500"
+              className="mt-2 block break-words font-display text-lg text-fog-50 hover:text-violet-300"
             >
               {profile.email}
             </a>
-            <p className="mt-4 text-sm text-smoke">Based in {profile.location}. Usually replies within a day or two.</p>
+            <p className="mt-4 text-sm text-fog-300">Based in {profile.location}. Usually replies within a day or two.</p>
             {profile.phone && (
               <a
                 href={`tel:${profile.phone}`}
                 data-cursor-hover
-                className="mt-2 flex items-center gap-2 text-sm text-smoke hover:text-ink-900"
+                className="mt-2 flex items-center gap-2 text-sm text-fog-300 hover:text-fog-50"
               >
                 <FiPhone /> {profile.phone}
               </a>
             )}
           </div>
 
-          <div className="mt-8 flex gap-4 text-xl text-smoke">
-            <a href={profile.socials.github} data-cursor-hover aria-label="GitHub" className="transition-all hover:-translate-y-0.5 hover:text-violet-500">
+          <div className="mt-8 flex gap-4 text-xl text-fog-300">
+            <a href={profile.socials.github} data-cursor-hover aria-label="GitHub" className="transition-all hover:-translate-y-0.5 hover:text-violet-300">
               <FiGithub />
             </a>
-            <a href={profile.socials.linkedin} data-cursor-hover aria-label="LinkedIn" className="transition-all hover:-translate-y-0.5 hover:text-mint-500">
+            <a href={profile.socials.linkedin} data-cursor-hover aria-label="LinkedIn" className="transition-all hover:-translate-y-0.5 hover:text-mint-300">
               <FiLinkedin />
             </a>
-            <a href={`mailto:${profile.email}`} data-cursor-hover aria-label="Email" className="transition-all hover:-translate-y-0.5 hover:text-ink-900">
+            <a href={`mailto:${profile.email}`} data-cursor-hover aria-label="Email" className="transition-all hover:-translate-y-0.5 hover:text-fog-50">
               <FiMail />
             </a>
           </div>

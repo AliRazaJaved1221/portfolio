@@ -64,7 +64,7 @@ export default function Navbar() {
         <a
           href="#hero"
           data-cursor-hover
-          className="font-display text-lg font-semibold tracking-tight text-ink-900 transition-transform hover:scale-105"
+          className="font-display text-lg font-semibold tracking-tight text-fog-50 transition-transform hover:scale-105"
         >
           {profile.name.split(" ")[0]}
           <span className="text-coral-500">.</span>
@@ -77,7 +77,7 @@ export default function Navbar() {
                 href={`#${id}`}
                 data-cursor-hover
                 className={`relative rounded-full px-3 py-2 font-mono text-[11px] uppercase tracking-wider transition-colors ${
-                  active === id ? "text-white" : "text-ink-700 hover:text-ink-900"
+                  active === id ? "text-white" : "text-fog-200 hover:text-fog-50"
                 }`}
               >
                 {active === id && (
@@ -96,7 +96,7 @@ export default function Navbar() {
         <a
           href="#contact"
           data-cursor-hover
-          className="btn-shine hidden rounded-full border border-ink-900/15 px-4 py-2 font-mono text-xs uppercase tracking-wider text-ink-900 transition-all duration-300 hover:-translate-y-0.5 hover:border-violet-400/60 hover:bg-white/60 hover:shadow-glow-violet lg:inline-block"
+          className="btn-shine hidden rounded-full border border-white/15 px-4 py-2 font-mono text-xs uppercase tracking-wider text-fog-50 transition-all duration-300 hover:-translate-y-0.5 hover:border-violet-400/60 hover:bg-white/[0.08] hover:shadow-glow-violet lg:inline-block"
         >
           <span>Say hello</span>
         </a>
@@ -105,7 +105,7 @@ export default function Navbar() {
           aria-label="Toggle menu"
           onClick={() => setOpen((o) => !o)}
           data-cursor-hover
-          className="text-2xl text-ink-900 lg:hidden"
+          className="text-2xl text-fog-50 lg:hidden"
         >
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
@@ -144,7 +144,7 @@ export default function Navbar() {
                   onClick={() => setOpen(false)}
                   variants={{ hidden: { opacity: 0, x: -12 }, show: { opacity: 1, x: 0 } }}
                   className={`rounded-2xl px-4 py-3 font-mono text-sm uppercase tracking-wider transition-colors ${
-                    active === id ? "bg-violet-500/10 text-violet-600" : "text-ink-700 hover:bg-white/40 hover:text-ink-900"
+                    active === id ? "bg-violet-500/15 text-violet-300" : "text-fog-200 hover:bg-white/[0.06] hover:text-fog-50"
                   }`}
                 >
                   {label}

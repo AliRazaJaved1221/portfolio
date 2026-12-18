@@ -1,43 +1,46 @@
-# Portfolio — Galaxy Edition
+# Ali Raza Javed — Portfolio (3D Edition)
 
-A full redesign of the starter project: a dark, space-themed one-page portfolio
-with a live canvas star field, a cursor-reactive "gravity well," a custom
-comet-trail cursor, and scroll-driven reveal animations throughout.
+A dark, cinematic one-page portfolio built with React, Tailwind CSS,
+framer-motion and three.js (via React Three Fiber).
 
-## What changed from the starter
+## Highlights
 
-- New visual theme: deep-space palette (void navy, nebula purple) with an
-  ion-cyan / comet-violet / nova-gold accent trio, replacing the old
-  orange theme.
-- New typography: Space Grotesk (display), Inter (body), JetBrains Mono
-  (labels/data), loaded via Google Fonts in `public/index.html`.
-- New signature element: `src/components/GalaxyBackground.jsx`, a fixed
-  canvas star field with parallax, twinkle, shooting stars, and a soft
-  cursor-following gravity effect.
-- New custom cursor: `src/components/CustomCursor.jsx` — a glowing dot,
-  a lagging ring that grows over links/buttons, and a fading particle
-  trail. Automatically disabled on touch devices and when the OS
-  "reduce motion" setting is on.
-- All previously-missing sections/components added: sticky glass navbar
-  with scroll-spy, Hero, About, Skills (animated bars), Projects
-  (tilt-on-hover cards), Experience (timeline), Contact (working mailto
-  form), Footer.
-- Fixed `postcss.config.js`, which used `export default` — that syntax
-  needs `"type": "module"` in `package.json` to work under Node's default
-  CommonJS resolution, and would have crashed `postcss-loader`. It's
-  now `module.exports`.
+- **3D knowledge core** (`src/components/three/Scene.jsx`): one fixed WebGL
+  canvas behind the whole page. A morphing glass orb sits inside a rotating
+  knowledge-graph network with orbit rings, beside the hero headline. As
+  you scroll, the camera glides down through a star field and floating
+  shapes, and the core drifts to the edge of the screen so it never covers
+  the content. It reacts to the mouse on desktop.
+- **Smooth scrolling** with Lenis (`src/lib/useSmoothScroll.js`), including
+  smooth in-page anchor jumps that land clear of the fixed navbar.
+- **3D tilt cards** (`src/components/TiltCard.jsx`) with a cursor-following
+  glare, used for projects, skills, certificates and the about card.
+- **Motion**: masked word-by-word headline reveal, blur-in entrances,
+  springy scroll reveals, animated tech marquees and a scroll progress bar.
+- **Typography**: Space Grotesk (display), Inter (body), JetBrains Mono
+  (labels), loaded from Google Fonts in `public/index.html`.
 
-## Before you run it
+## Performance and accessibility
 
-Every real piece of content — your name, bio, skills, projects, work
-history, email, and social links — lives in one place:
+- three.js is lazy-loaded in its own chunk, so the page paints first and
+  the 3D scene fades in once it is ready.
+- Pixel ratio is capped and drops automatically on slower devices; phones
+  get fewer particles and lighter geometry.
+- Devices without WebGL, and visitors with the OS "reduce motion" setting,
+  keep a calm CSS backdrop (`src/components/Backdrop.jsx`) instead of the
+  3D scene. Smooth scrolling and the custom cursor are skipped for them too.
+- The custom cursor only runs on devices with a mouse.
+
+## Editing content
+
+All content (name, bio, skills, projects, experience, education,
+certificates, email and social links) lives in:
 
 ```
 src/data/portfolioData.js
 ```
 
-Open that file and replace the placeholder values with your own. Nothing
-else needs to change.
+Colors, fonts and animation keyframes are in `tailwind.config.js`.
 
 ## Run it
 
@@ -48,44 +51,28 @@ npm start
 
 Then open http://localhost:3000.
 
-## Build for production
+## Test and build
 
 ```bash
-npm run build
+npm test -- --watchAll=false   # smoke test: every section renders
+npm run build                  # static build in /build
 ```
-
-Outputs a static build to `/build`, ready to deploy to Vercel, Netlify,
-GitHub Pages, or any static host.
 
 ## Structure
 
 ```
 src/
   components/
-    GalaxyBackground.jsx   fixed canvas star field (signature element)
-    CustomCursor.jsx       custom cursor + trail
-    Navbar.jsx             sticky nav with scroll-spy
-    Hero.jsx
-    About.jsx
-    Skills.jsx
-    Projects.jsx
-    Experience.jsx
-    Contact.jsx
-    Footer.jsx
-    SectionHeading.jsx     shared eyebrow + heading
-  data/
-    portfolioData.js       <- edit this with your real content
-  App.js
-  index.js
-  index.css
+    three/Scene.jsx        3D canvas: knowledge core, stars, floating shapes
+    Backdrop.jsx           CSS background under (or instead of) the canvas
+    TiltCard.jsx           3D tilt + glare glass card
+    CustomCursor.jsx       custom cursor (mouse devices only)
+    Navbar.jsx             sticky nav with scroll-spy and progress bar
+    Hero.jsx  About.jsx  Skills.jsx  Projects.jsx  Experience.jsx
+    Education.jsx  Certificates.jsx  Contact.jsx  Footer.jsx
+    SectionHeading.jsx     shared numbered section heading
+    AnimatedIcon.jsx       small looping icon animations
+  data/portfolioData.js    <- your content
+  lib/                     motion variants, smooth scroll, WebGL check, contact form
+  App.js  index.js  index.css
 ```
-
-## Notes
-
-- Motion respects `prefers-reduced-motion`: the canvas stops animating
-  and the custom cursor is skipped entirely.
-- The custom cursor only activates on devices with a mouse (`hover: hover`
-  and `pointer: fine`), so touch devices keep their native cursor/tap
-  behavior untouched.
-- Colors, fonts, and animation keyframes are defined in
-  `tailwind.config.js` if you want to adjust the palette.
