@@ -17,7 +17,7 @@ export default function Certificates() {
     <section id="certificates" className="container py-24 sm:py-32">
       <SectionHeading eyebrow="Proof // 06" title="Certificates" />
 
-      <div className="mt-12 grid gap-6 sm:grid-cols-2">
+      <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2">
         {certificates.map((cert, i) => {
           const { icon, variant } = CERT_ICONS[i % CERT_ICONS.length];
           return (

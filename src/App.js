@@ -18,7 +18,7 @@ function App() {
   useSmoothScroll();
 
   return (
-    <div className="relative isolate min-h-screen font-sans">
+    <div className="relative isolate min-h-screen overflow-x-clip font-sans">
       <Backdrop />
       <CustomCursor />
 

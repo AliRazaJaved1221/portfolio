@@ -28,7 +28,7 @@ export default function SectionHeading({ eyebrow, title, align = "left" }) {
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.6 }}
-        className="mt-4 font-display text-4xl font-bold tracking-tight text-fog-50 sm:text-5xl"
+        className="mt-4 font-display text-[2rem] font-bold tracking-tight xs:text-4xl text-fog-50 sm:text-5xl"
       >
         {title}
         <span className="text-gradient">.</span>
