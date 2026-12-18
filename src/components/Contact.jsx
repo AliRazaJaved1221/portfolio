@@ -60,7 +60,7 @@ export default function Contact() {
         </div>
       </div>
 
-      <div className="mx-auto mt-10 grid max-w-4xl gap-6 sm:gap-8 md:mt-12 md:grid-cols-5">
+      <div className="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-6 sm:gap-8 md:mt-12 md:grid-cols-5">
         <motion.form
           variants={popUp(0)}
           initial="hidden"
