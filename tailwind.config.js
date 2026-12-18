@@ -36,21 +36,22 @@ module.exports = {
       },
       colors: {
         // Deep night tones: the dark stage the 3D scene floats on
+        // Neutral graphite tones: a calm, professional dark base
         night: {
-          950: "#05040b",
-          900: "#0a0816",
-          800: "#110e22",
-          700: "#1a1631",
-          600: "#252043",
+          950: "#08090d",
+          900: "#0d0f15",
+          800: "#13161e",
+          700: "#1b1f2a",
+          600: "#262b38",
         },
-        // Light text tones on the dark stage
+        // Cool light text tones
         fog: {
-          50: "#f7f5ff",
-          100: "#ece8fb",
-          200: "#d4cee9",
-          300: "#b3acd0",
-          400: "#958eb3",
-          500: "#736c92",
+          50: "#f5f7fb",
+          100: "#e6e9f0",
+          200: "#c9ceda",
+          300: "#a3aabb",
+          400: "#848b9e",
+          500: "#646b7e",
         },
         // Accents: violet (primary), coral (energy), peach (warmth), mint (spark)
         violet: {
@@ -81,13 +82,13 @@ module.exports = {
         },
       },
       backgroundImage: {
-        "gradient-primary": "linear-gradient(135deg, #8b5cf6 0%, #ff6b4a 55%, #ffa759 100%)",
+        "gradient-primary": "linear-gradient(135deg, #7c3aed 0%, #6366f1 50%, #0ea5e9 100%)",
         "gradient-cool": "linear-gradient(135deg, #8b5cf6 0%, #2dd4bf 100%)",
         "gradient-warm": "linear-gradient(135deg, #ff8a69 0%, #ffa759 100%)",
       },
       boxShadow: {
-        glow: "0 10px 40px rgba(139,92,246,0.30)",
-        "glow-violet": "0 10px 40px rgba(139,92,246,0.38)",
+        glow: "0 8px 30px rgba(99,102,241,0.25)",
+        "glow-violet": "0 8px 30px rgba(99,102,241,0.30)",
         "glow-coral": "0 10px 40px rgba(255,107,74,0.35)",
         "glow-mint": "0 10px 40px rgba(45,212,191,0.32)",
         soft: "0 10px 34px rgba(0,0,0,0.35)",
@@ -95,6 +96,7 @@ module.exports = {
       },
       animation: {
         marquee: "marquee 32s linear infinite",
+        "scroll-dot": "scrollDot 1.8s ease-in-out infinite",
         "marquee-reverse": "marqueeReverse 32s linear infinite",
         float: "float 6s ease-in-out infinite",
         "float-slow": "float 10s ease-in-out infinite",
@@ -114,6 +116,10 @@ module.exports = {
         "bounce-in": "bounceIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards",
       },
       keyframes: {
+        scrollDot: {
+          "0%, 100%": { transform: "translateY(0)", opacity: "1" },
+          "50%": { transform: "translateY(10px)", opacity: "0.2" },
+        },
         gradientShift: {
           "0%, 100%": { backgroundPosition: "0% 50%" },
           "50%": { backgroundPosition: "100% 50%" },

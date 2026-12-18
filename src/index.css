@@ -9,7 +9,7 @@
 html {
   /* Lenis drives smooth scrolling; native smooth scroll would fight it. */
   scroll-behavior: auto;
-  background: #05040b;
+  background: #08090d;
 }
 
 /* Lenis recommended base styles */
@@ -26,9 +26,7 @@ html.lenis body {
 
 body {
   margin: 0;
-  /* The html element carries the background so fixed layers with a
-     negative z-index (the 3D canvas) are never painted underneath it. */
-  background: transparent;
+  background: #08090d;
   color: #d4cee9;
   font-family: "Inter", sans-serif;
   overflow-x: hidden;
@@ -43,7 +41,7 @@ section[id] {
 }
 
 ::selection {
-  background: rgba(139, 92, 246, 0.45);
+  background: rgba(99, 102, 241, 0.45);
   color: #ffffff;
 }
 
@@ -52,54 +50,46 @@ section[id] {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #05040b;
+  background: #08090d;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #8b5cf6, #ff6b4a, #ffa759);
+  background: #262b38;
   border-radius: 999px;
 }
 
-/* Frosted dark glass: the core surface of every card */
+/* Card surface. Deliberately no backdrop-filter: blur on many cards is
+   the single most expensive effect on phones, and over a calm, static
+   background it adds nothing visible. */
 .glass {
-  background: linear-gradient(
-    160deg,
-    rgba(255, 255, 255, 0.075) 0%,
-    rgba(255, 255, 255, 0.025) 100%
-  );
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 20px 50px rgba(0, 0, 0, 0.35);
-  transition: box-shadow 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-    border-color 0.35s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+  transition: border-color 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .glass:hover {
-  border-color: rgba(166, 133, 250, 0.35);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 24px 60px rgba(124, 58, 237, 0.22);
+  border-color: rgba(129, 140, 248, 0.35);
 }
 
-/* Lighter glass for small chips and pills */
+/* Lighter surface for small chips and pills */
 .glass-chip {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 }
 
 .text-gradient {
-  background: linear-gradient(135deg, #a685fa, #ff8a69 55%, #ffc584);
+  background: linear-gradient(135deg, #a78bfa, #818cf8 50%, #38bdf8);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .text-gradient-animated {
-  background: linear-gradient(90deg, #a685fa, #ff8a69, #ffc584, #5eead4, #a685fa);
-  background-size: 300% auto;
+  /* Static gradient: an animated background-position on text repaints
+     every frame, which phones feel. */
+  background: linear-gradient(90deg, #a78bfa, #818cf8 45%, #38bdf8);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: gradientShift 8s ease infinite;
 }
 
 /* Reusable call-to-action buttons with a light sweep on hover */
@@ -131,11 +121,11 @@ section[id] {
 }
 
 .btn-primary {
-  @apply btn-shine inline-flex items-center justify-center gap-2 rounded-full bg-gradient-primary px-6 py-3 font-medium text-white shadow-glow-violet transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.03] hover:shadow-[0_16px_45px_rgba(139,92,246,0.55)] active:translate-y-0 active:scale-100;
+  @apply btn-shine inline-flex items-center justify-center gap-2 rounded-full bg-gradient-primary px-6 py-3 font-medium text-white shadow-glow-violet transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.03] hover:shadow-[0_12px_36px_rgba(99,102,241,0.45)] active:translate-y-0 active:scale-100;
 }
 
 .btn-secondary {
-  @apply btn-shine inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 font-medium text-fog-50 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.03] hover:border-violet-400/60 hover:bg-white/[0.08] hover:shadow-glow-violet active:translate-y-0 active:scale-100;
+  @apply btn-shine inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 font-medium text-fog-50 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.03] hover:border-violet-400/60 hover:bg-white/[0.08] hover:shadow-glow-violet active:translate-y-0 active:scale-100;
 }
 
 /* Card hover: bouncy lift, the signature interaction */
@@ -150,8 +140,8 @@ section[id] {
 .tilt-glare {
   background: radial-gradient(
     420px circle at var(--gx, 50%) var(--gy, 50%),
-    rgba(166, 133, 250, 0.18),
-    rgba(94, 234, 212, 0.06) 35%,
+    rgba(129, 140, 248, 0.14),
+    rgba(56, 189, 248, 0.04) 35%,
     transparent 65%
   );
 }
@@ -160,23 +150,12 @@ section[id] {
   transform-origin: left;
 }
 
-/* Subtle film grain over the whole page for a premium, printed feel */
-.grain::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
-
 /* Accessible, visible focus rings that match the theme */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid rgba(166, 133, 250, 0.9);
+  outline: 2px solid rgba(129, 140, 248, 0.9);
   outline-offset: 3px;
   border-radius: 4px;
 }

@@ -23,7 +23,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -58,7 +58,7 @@ export default function Navbar() {
 
       <nav
         className={`container flex items-center justify-between rounded-full px-4 py-2.5 transition-colors duration-300 sm:px-5 ${
-          scrolled ? "glass" : ""
+          scrolled ? "border border-white/10 bg-night-900/90 shadow-soft" : "border border-transparent"
         }`}
       >
         <a
@@ -135,7 +135,7 @@ export default function Navbar() {
               initial="hidden"
               animate="show"
               variants={{ hidden: {}, show: { transition: { staggerChildren: 0.05 } } }}
-              className="glass flex flex-col gap-1 rounded-3xl p-3"
+              className="flex flex-col gap-1 rounded-3xl border border-white/10 bg-night-900 p-3 shadow-soft-lg"
             >
               {LINKS.map(({ id, label }) => (
                 <motion.a

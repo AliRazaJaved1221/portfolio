@@ -21,7 +21,8 @@ import {
   SiMake,
 } from "react-icons/si";
 import { TbBrandOffice, TbGraph } from "react-icons/tb";
-import { profile } from "../data/portfolioData";
+import { profile, experience } from "../data/portfolioData";
+import TiltCard from "./TiltCard";
 
 // Custom SVG for GoHighLevel (GHL)
 function GhlIcon({ size = 16, color = "currentColor", className = "" }) {
@@ -102,8 +103,8 @@ const container = {
   show: { transition: { staggerChildren: 0.1, delayChildren: 0.25 } },
 };
 const item = {
-  hidden: { opacity: 0, y: 28, filter: "blur(8px)" },
-  show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.9, ease: EASE } },
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
 };
 
 // Each word of the headline rises out of a mask, one after another.
@@ -128,9 +129,58 @@ function MaskedWords({ text, className = "", wordClassName = "", delay = 0 }) {
   );
 }
 
+// The hero's 3D element: a code card describing Ali, layered in real CSS
+// 3D space. It tilts toward the mouse on desktop and stays still on
+// phones. Pure CSS transforms, so it runs on the GPU and costs almost
+// nothing compared with a WebGL scene.
+function HeroCard() {
+  const firstName = profile.name.split(" ")[0].toLowerCase();
+  const stack = ["React.js", "FastAPI", "GCP", "FalkorDB"];
+  const line = (n, children) => (
+    <div className="flex gap-4">
+      <span className="w-4 select-none text-right text-fog-500">{n}</span>
+      <span>{children}</span>
+    </div>
+  );
+  const str = (v) => <span className="text-mint-300">"{v}"</span>;
+  const key = (k) => <span className="text-sky-300">{k}</span>;
+
+  return (
+    <div className="relative">
+      {/* Back layer for depth */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 translate-x-4 translate-y-4 rounded-3xl border border-white/5 bg-gradient-to-br from-violet-500/10 to-sky-500/5"
+      />
+      <TiltCard className="rounded-3xl" max={10} depth={40}>
+        <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3.5">
+          <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
+          <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
+          <span className="h-3 w-3 rounded-full bg-[#28c840]" />
+          <span className="ml-3 font-mono text-xs text-fog-400">{firstName}.js</span>
+        </div>
+        <pre className="overflow-x-auto px-5 py-5 font-mono text-[12.5px] leading-7 text-fog-200 sm:text-[13.5px]">
+          {line(1, <><span className="text-violet-300">const</span> {key(firstName)} = {"{"}</>)}
+          {line(2, <>&nbsp;&nbsp;{key("role")}: {str(profile.role)},</>)}
+          {line(3, <>&nbsp;&nbsp;{key("stack")}: [{stack.map((t, i) => <React.Fragment key={t}>{str(t)}{i < stack.length - 1 ? ", " : ""}</React.Fragment>)}],</>)}
+          {line(4, <>&nbsp;&nbsp;{key("focus")}: {str("AI knowledge systems")},</>)}
+          {line(5, <>&nbsp;&nbsp;{key("location")}: {str(profile.location)},</>)}
+          {line(6, <>&nbsp;&nbsp;{key("available")}: <span className="text-peach-300">true</span>,</>)}
+          {line(7, <>{"};"}</>)}
+        </pre>
+      </TiltCard>
+      {/* Floating badge that sits in front of the card */}
+      <div className="absolute -bottom-5 left-6 border border-white/10 flex items-center gap-2 rounded-full bg-night-800 px-4 py-2 font-mono text-[11px] uppercase tracking-wider text-fog-200 shadow-soft">
+        <span className="h-2 w-2 rounded-full bg-mint-400" />
+        {experience[0].role} @ {experience[0].org}
+      </div>
+    </div>
+  );
+}
+
 function MarqueeRow({ items, reverse = false }) {
   return (
-    <div className={`flex w-max gap-4 sm:gap-6 ${reverse ? "animate-marquee-reverse" : "animate-marquee"}`}>
+    <div className={`flex w-max gap-4 will-change-transform sm:gap-6 ${reverse ? "animate-marquee-reverse" : "animate-marquee"}`}>
       {[...items, ...items].map(({ label, Icon, color }, i) => (
         <div
           key={`${label}-${i}`}
@@ -153,9 +203,6 @@ export default function Hero() {
       className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden pt-28 pb-10 sm:pt-32"
     >
       <div className="container grid items-center gap-10 lg:grid-cols-12">
-        {/* On phones the 3D core floats above the headline; this keeps room for it. */}
-        <div className="h-[30vh] lg:hidden" aria-hidden="true" />
-
         <motion.div
           variants={container}
           initial="hidden"
@@ -167,7 +214,6 @@ export default function Hero() {
             className="glass-chip mb-7 inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.22em] text-fog-200"
           >
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-mint-400 opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-mint-400" />
             </span>
             Available for new work
@@ -219,8 +265,14 @@ export default function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* Right column is left open for the 3D knowledge core on large screens */}
-        <div className="hidden lg:col-span-5 lg:block" aria-hidden="true" />
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.5, ease: EASE }}
+          className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none"
+        >
+          <HeroCard />
+        </motion.div>
       </div>
 
       {/* Dual marquee tech streams */}
@@ -245,11 +297,7 @@ export default function Hero() {
       >
         <span className="font-mono text-[10px] uppercase tracking-[0.3em]">Scroll</span>
         <span className="flex h-9 w-5 justify-center rounded-full border border-white/20 pt-1.5">
-          <motion.span
-            animate={{ y: [0, 10, 0], opacity: [1, 0.2, 1] }}
-            transition={{ duration: 1.8, repeat: Infinity }}
-            className="h-1.5 w-1 rounded-full bg-fog-200"
-          />
+          <span className="h-1.5 w-1 animate-scroll-dot rounded-full bg-fog-200" />
         </span>
       </motion.a>
     </section>

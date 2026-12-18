@@ -1,30 +1,23 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
-import { prefersReducedMotion } from "./webgl";
+import { prefersReducedMotion } from "./a11y";
 
-// Buttery inertial scrolling for mouse and trackpad (touch keeps the
-// native feel), plus smooth in-page anchor jumps that land clear of the
-// fixed navbar. Skipped entirely when the OS asks for reduced motion.
+// Inertial scrolling for mouse and trackpad only. Phones and tablets keep
+// their native scrolling, which is already smooth and costs nothing, and
+// reduced-motion users get plain native scrolling too.
 export default function useSmoothScroll() {
   useEffect(() => {
-    if (prefersReducedMotion()) {
-      document.documentElement.style.scrollBehavior = "smooth";
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!finePointer || prefersReducedMotion()) {
+      document.documentElement.style.scrollBehavior = prefersReducedMotion() ? "auto" : "smooth";
       return undefined;
     }
     const lenis = new Lenis({
-      lerp: 0.1,
+      lerp: 0.12,
       smoothWheel: true,
       anchors: { offset: -88 },
+      autoRaf: true,
     });
-    let frame;
-    const raf = (time) => {
-      lenis.raf(time);
-      frame = requestAnimationFrame(raf);
-    };
-    frame = requestAnimationFrame(raf);
-    return () => {
-      cancelAnimationFrame(frame);
-      lenis.destroy();
-    };
+    return () => lenis.destroy();
   }, []);
 }

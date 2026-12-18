@@ -47,12 +47,13 @@ export default function Skills() {
                       <span className="font-mono text-xs text-violet-300">{skill.level}%</span>
                     </div>
                     <div className="h-1 w-full overflow-hidden rounded-full bg-white/10">
+                      {/* scaleX instead of width: animates on the GPU without re-layout */}
                       <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${skill.level}%` }}
+                        initial={{ scaleX: 0 }}
+                        whileInView={{ scaleX: skill.level / 100 }}
                         viewport={{ once: true, amount: 0.8 }}
-                        transition={{ duration: 1, delay: 0.15 * si, ease: "easeOut" }}
-                        className="h-full rounded-full bg-gradient-primary shadow-[0_0_12px_rgba(255,107,74,0.6)]"
+                        transition={{ duration: 1, delay: 0.12 * si, ease: "easeOut" }}
+                        className="h-full w-full origin-left rounded-full bg-gradient-primary"
                       />
                     </div>
                   </div>

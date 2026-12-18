@@ -1,35 +1,34 @@
-# Ali Raza Javed — Portfolio (3D Edition)
+# Ali Raza Javed — Portfolio
 
-A dark, cinematic one-page portfolio built with React, Tailwind CSS,
-framer-motion and three.js (via React Three Fiber).
+A clean, professional dark one-page portfolio built with React,
+Tailwind CSS and framer-motion. It is tuned to stay smooth on mid-range
+phones.
 
 ## Highlights
 
-- **3D knowledge core** (`src/components/three/Scene.jsx`): one fixed WebGL
-  canvas behind the whole page. A morphing glass orb sits inside a rotating
-  knowledge-graph network with orbit rings, beside the hero headline. As
-  you scroll, the camera glides down through a star field and floating
-  shapes, and the core drifts to the edge of the screen so it never covers
-  the content. It reacts to the mouse on desktop.
-- **Smooth scrolling** with Lenis (`src/lib/useSmoothScroll.js`), including
-  smooth in-page anchor jumps that land clear of the fixed navbar.
+- **3D code card** in the hero (`Hero.jsx`): a layered card in real CSS 3D
+  space that tilts toward the mouse on desktop. Pure CSS transforms, no
+  WebGL.
 - **3D tilt cards** (`src/components/TiltCard.jsx`) with a cursor-following
   glare, used for projects, skills, certificates and the about card.
-- **Motion**: masked word-by-word headline reveal, blur-in entrances,
-  springy scroll reveals, animated tech marquees and a scroll progress bar.
-- **Typography**: Space Grotesk (display), Inter (body), JetBrains Mono
-  (labels), loaded from Google Fonts in `public/index.html`.
+  Phones get flat cards.
+- **Calm background** (`src/components/Backdrop.jsx`): a faint grid and one
+  soft light at the top of the page, drawn with static gradients.
+- **Motion**: word-by-word headline reveal, scroll reveals, tech marquees,
+  a scroll progress bar, and smooth scrolling with Lenis on mouse and
+  trackpad.
 
-## Performance and accessibility
+## Performance
 
-- three.js is lazy-loaded in its own chunk, so the page paints first and
-  the 3D scene fades in once it is ready.
-- Pixel ratio is capped and drops automatically on slower devices; phones
-  get fewer particles and lighter geometry.
-- Devices without WebGL, and visitors with the OS "reduce motion" setting,
-  keep a calm CSS backdrop (`src/components/Backdrop.jsx`) instead of the
-  3D scene. Smooth scrolling and the custom cursor are skipped for them too.
-- The custom cursor only runs on devices with a mouse.
+- No three.js or WebGL, so there is no large 3D bundle to download.
+- No `backdrop-filter` blur on cards and no animated blur blobs, the two
+  effects that slow phones down most.
+- Icon animations play once when they come into view (and on hover)
+  instead of looping forever.
+- Skill bars animate with `transform`, not `width`, so they never trigger
+  layout.
+- Phones keep native scrolling; Lenis only runs with a mouse or trackpad.
+- Visitors with the OS "reduce motion" setting get no animations.
 
 ## Editing content
 
@@ -63,8 +62,7 @@ npm run build                  # static build in /build
 ```
 src/
   components/
-    three/Scene.jsx        3D canvas: knowledge core, stars, floating shapes
-    Backdrop.jsx           CSS background under (or instead of) the canvas
+    Backdrop.jsx           static grid + light at the top of the page
     TiltCard.jsx           3D tilt + glare glass card
     CustomCursor.jsx       custom cursor (mouse devices only)
     Navbar.jsx             sticky nav with scroll-spy and progress bar
@@ -73,6 +71,6 @@ src/
     SectionHeading.jsx     shared numbered section heading
     AnimatedIcon.jsx       small looping icon animations
   data/portfolioData.js    <- your content
-  lib/                     motion variants, smooth scroll, WebGL check, contact form
+  lib/                     motion variants, smooth scroll, reduced-motion check, contact form
   App.js  index.js  index.css
 ```
