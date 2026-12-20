@@ -42,7 +42,7 @@ test("renders every section of the portfolio", async () => {
   await act(async () => {
     root.render(<App />);
   });
-  ["hero", "about", "work", "journey", "toolbox", "milestones", "numbers", "contact"].forEach((id) => {
+  ["hero", "about", "work", "journey", "toolbox", "numbers", "contact"].forEach((id) => {
     expect(container.querySelector(`#${id}`)).not.toBeNull();
   });
   expect(container.textContent).toContain("Selected work");

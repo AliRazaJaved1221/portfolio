@@ -33,7 +33,6 @@ export const navLinks = [
   { id: "work", label: "Work" },
   { id: "journey", label: "Journey" },
   { id: "toolbox", label: "Toolbox" },
-  { id: "milestones", label: "Milestones" },
 ];
 
 // Polaroid stack in the About section. Click the front photo to cycle.
@@ -92,17 +91,6 @@ export const journey = [
 
 // Sticker board: every skill becomes a draggable sticker.
 export const stickers = skillGroups.flatMap((g) => g.skills.map((s) => s.name));
-
-export const milestones = [
-  { icon: "briefcase", title: experience[0].org, text: `${experience[0].role} since ${experience[0].date.split(" — ")[0]}`, href: "#journey" },
-  { icon: "rocket", title: experience[1].org, text: `${experience[1].role}, React.js e-commerce`, href: "#journey" },
-  { icon: "cap", title: "BSCS graduate", text: `${education[0].org}, ${education[0].date.slice(-4)}`, href: "#journey" },
-  { icon: "network", title: certificates[0].name, text: certificates[0].org, href: "#journey" },
-  { icon: "brain", title: "AI agents", text: "Knowledge retrieval with FalkorDB and Cypher", href: "#work" },
-  { icon: "bolt", title: "Automation", text: "GHL, Make.com, n8n and Zapier workflows", href: "#work" },
-  { icon: "heart", title: "Health Chatbot", text: "Health chat and document processing", href: "#work" },
-  { icon: "spark", title: certificates[1].name, text: certificates[1].org, href: "#journey" },
-];
 
 export const numbers = [
   { value: yearsShipping, suffix: "+", label: "Years of engineering" },

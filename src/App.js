@@ -6,7 +6,6 @@ import About from "./components/About";
 import Projects from "./components/Projects";
 import Journey from "./components/Journey";
 import Toolbox from "./components/Toolbox";
-import Milestones from "./components/Milestones";
 import Numbers from "./components/Numbers";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
@@ -25,7 +24,6 @@ function App() {
         <Projects />
         <Journey />
         <Toolbox />
-        <Milestones />
         <Numbers />
         <Contact />
       </main>
