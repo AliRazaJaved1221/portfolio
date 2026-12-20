@@ -4,14 +4,6 @@ import { FiShuffle } from "react-icons/fi";
 import { stickers } from "../data/siteContent";
 import { SectionTitle } from "./Doodles";
 
-const STYLES = [
-  "bg-sand text-ink border border-line",
-  "bg-gradient-primary text-white",
-  "bg-cream text-ink border border-line",
-  "bg-accent/10 text-accent border border-accent/30",
-  "bg-sand text-ink border border-line",
-];
-
 function shuffled(n) {
   const a = Array.from({ length: n }, (_, i) => i);
   for (let i = a.length - 1; i > 0; i--) {
@@ -26,8 +18,8 @@ function shuffled(n) {
 function layout(w, widths, seedOrder) {
   const pad = w < 640 ? 14 : 28;
   const avg = widths.reduce((t, x) => t + x, 0) / Math.max(1, widths.length);
-  const cols = Math.max(2, Math.min(7, Math.floor((w - pad * 2) / (avg + (w < 640 ? 12 : 36)))));
-  const rowH = w < 640 ? 56 : 72;
+  const cols = Math.max(3, Math.min(9, Math.floor((w - pad * 2) / (avg + (w < 640 ? 18 : 48)))));
+  const rowH = w < 640 ? 76 : 96;
   const cellW = (w - pad * 2) / cols;
   const n = widths.length;
   const rows = Math.ceil(n / cols);
@@ -35,7 +27,7 @@ function layout(w, widths, seedOrder) {
   seedOrder.forEach((stickerIdx, cell) => {
     const c = cell % cols;
     const r = Math.floor(cell / cols);
-    const sw = widths[stickerIdx] || 90;
+    const sw = widths[stickerIdx] || 64;
     const jx = (Math.random() - 0.5) * Math.max(0, cellW - sw) * 0.8;
     const jy = (Math.random() - 0.5) * rowH * 0.35;
     const x = Math.min(Math.max(pad, pad + c * cellW + (cellW - sw) / 2 + jx), w - pad - sw);
@@ -53,7 +45,7 @@ export default function Toolbox() {
   const arrange = useCallback(() => {
     const board = boardRef.current;
     if (!board) return;
-    const widths = itemRefs.current.map((el) => (el ? el.offsetWidth : 90));
+    const widths = itemRefs.current.map((el) => (el ? el.offsetWidth : 64));
     setState(layout(board.offsetWidth, widths, shuffled(stickers.length)));
     setReady(true);
   }, []);
@@ -90,11 +82,14 @@ export default function Toolbox() {
           className="dot-grid relative mt-10 overflow-hidden rounded-3xl border border-line bg-cream/60 shadow-card"
           style={{ height: state.h, transition: "height 0.4s ease" }}
         >
-          {stickers.map((s, i) => {
+          {stickers.map(({ label, Icon, color }, i) => {
             const p = state.pos[i] || { x: 0, y: 0, rotate: 0 };
             return (
               <motion.div
-                key={s}
+                key={label}
+                title={label}
+                aria-label={label}
+                role="img"
                 ref={(el) => (itemRefs.current[i] = el)}
                 drag
                 dragConstraints={boardRef}
@@ -105,15 +100,15 @@ export default function Toolbox() {
                 initial={false}
                 animate={{ x: p.x, y: p.y, rotate: p.rotate, opacity: ready ? 1 : 0 }}
                 transition={{ type: "spring", stiffness: 170, damping: 16, mass: 0.8, delay: ready ? (i % 8) * 0.015 : 0 }}
-                className={`absolute left-0 top-0 cursor-grab select-none whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-medium shadow-sticker sm:px-4 sm:py-2 sm:text-sm ${STYLES[i % STYLES.length]}`}
+                className="absolute left-0 top-0 grid h-14 w-14 cursor-grab select-none place-items-center rounded-2xl border border-line bg-sand shadow-sticker sm:h-16 sm:w-16"
                 style={{ touchAction: "none" }}
               >
-                {s}
+                <Icon size={30} color={color} aria-hidden="true" />
               </motion.div>
             );
           })}
         </div>
-        <p className="mt-4 text-right font-mono text-[11px] uppercase tracking-[0.18em] text-muted">Drag the skills around, or press Shuffle</p>
+        <p className="mt-4 text-right font-mono text-[11px] uppercase tracking-[0.18em] text-muted">Drag the logos around, or press Shuffle</p>
       </div>
     </section>
   );

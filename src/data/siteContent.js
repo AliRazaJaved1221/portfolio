@@ -2,7 +2,8 @@
 // Everything the scrapbook layout shows, built from the facts in
 // portfolioData.js. Edit wording, photos and captions here.
 // ────────────────────────────────────────────────────────────
-import { profile, about, skillGroups, projects, experience, education, certificates } from "./portfolioData";
+import { profile, about, projects, experience, education, certificates } from "./portfolioData";
+import { TECH_LOGOS } from "../components/TechLogos";
 
 const img = (name) => `${process.env.PUBLIC_URL}/images/${name}`;
 
@@ -89,8 +90,8 @@ export const journey = [
   },
 ];
 
-// Sticker board: every skill becomes a draggable sticker.
-export const stickers = skillGroups.flatMap((g) => g.skills.map((s) => s.name));
+// Sticker board: the tech logos from the live site, one draggable tile each.
+export const stickers = TECH_LOGOS;
 
 export const numbers = [
   { value: yearsShipping, suffix: "+", label: "Years of engineering" },
