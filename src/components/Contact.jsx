@@ -1,25 +1,12 @@
-import React, { useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
-import { FiCopy, FiCheck, FiGithub, FiLinkedin, FiMail, FiPhone } from "react-icons/fi";
+import { FiGithub, FiLinkedin, FiPhone } from "react-icons/fi";
 import { profile, images } from "../data/siteContent";
 import { Underline } from "./Doodles";
 import ContactForm from "./ContactForm";
 
 export default function Contact() {
-  const [copied, setCopied] = useState(false);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(profile.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      window.location.href = `mailto:${profile.email}`;
-    }
-  };
-
   const links = [
-    { href: `mailto:${profile.email}`, label: "Email", Icon: FiMail },
     { href: profile.socials.linkedin, label: "LinkedIn", Icon: FiLinkedin, ext: true },
     { href: profile.socials.github, label: "GitHub", Icon: FiGithub, ext: true },
     { href: `tel:${profile.phone.replace(/\s/g, "")}`, label: "Call", Icon: FiPhone },
@@ -42,17 +29,8 @@ export default function Contact() {
             </h2>
             <Underline className="mt-5 w-24" />
             <p className="mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
-              Have a product to build, a workflow to automate or an AI feature in mind? Send me a message and let's talk it through.
+              Have a product to build, a workflow to automate or an AI feature in mind? Send me a message below and let's talk it through.
             </p>
-
-            <div className="mt-8 flex max-w-full flex-wrap items-center gap-3">
-              <a href={`mailto:${profile.email}`} className="min-w-0 break-all font-display text-lg font-medium text-ink transition-colors hover:text-accent sm:text-xl">
-                {profile.email}
-              </a>
-              <button type="button" onClick={copy} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-sm text-ink/85 transition-colors hover:border-accent/60 hover:bg-white/[0.06]" aria-live="polite">
-                {copied ? <><FiCheck /> Copied</> : <><FiCopy /> Copy</>}
-              </button>
-            </div>
 
             <div className="mt-8 flex flex-wrap gap-3">
               {links.map(({ href, label, Icon, ext }) => (
@@ -60,7 +38,7 @@ export default function Contact() {
                   key={label}
                   href={href}
                   {...(ext ? { target: "_blank", rel: "noreferrer" } : {})}
-                  className={label === "Email" ? "btn-accent !px-5 !py-2.5 text-sm" : "btn-outline !px-5 !py-2.5 text-sm"}
+                  className="btn-outline !px-5 !py-2.5 text-sm"
                 >
                   <Icon /> {label}
                 </a>
