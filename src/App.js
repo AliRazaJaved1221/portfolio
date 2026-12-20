@@ -1,5 +1,5 @@
 import React from "react";
-import Loader from "./components/Loader";
+import Backdrop from "./components/Backdrop";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -16,8 +16,8 @@ function App() {
   useSmoothScroll();
 
   return (
-    <div className="paper-texture relative isolate min-h-screen overflow-x-clip">
-      <Loader />
+    <div className="relative isolate min-h-screen overflow-x-clip">
+      <Backdrop />
       <Navbar />
       <main>
         <Hero />

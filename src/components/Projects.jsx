@@ -6,13 +6,13 @@ import { SectionTitle } from "./Doodles";
 // Small hand-built previews, one per kind of project, so each card has
 // a picture without needing screenshots.
 function Preview({ kind }) {
-  const box = "relative h-full w-full overflow-hidden rounded-2xl bg-sand/70";
+  const box = "relative h-full w-full overflow-hidden rounded-2xl border border-line bg-sand/70";
   if (kind === "flow")
     return (
       <div className={`${box} flex items-center justify-center gap-3 p-6`}>
         {["Trigger", "Filter", "Send"].map((t, i) => (
           <React.Fragment key={t}>
-            <div className={`rounded-xl px-3 py-2 text-xs font-semibold shadow-sticker ${i === 1 ? "bg-accent text-white" : "bg-cream text-ink"}`}>{t}</div>
+            <div className={`rounded-xl px-3 py-2 text-xs font-semibold shadow-sticker ${i === 1 ? "bg-gradient-primary text-white" : "bg-cream text-ink border border-line"}`}>{t}</div>
             {i < 2 && <div className="h-[2px] w-6 rounded bg-ink/30" />}
           </React.Fragment>
         ))}
@@ -22,7 +22,7 @@ function Preview({ kind }) {
     return (
       <div className={`${box} flex items-end gap-2 p-6`}>
         {[40, 62, 48, 80, 66, 92].map((h, i) => (
-          <div key={i} className={`flex-1 rounded-t-md ${i === 5 ? "bg-accent" : "bg-ink/15"}`} style={{ height: `${h}%` }} />
+          <div key={i} className={`flex-1 rounded-t-md ${i === 5 ? "bg-gradient-primary" : "bg-ink/15"}`} style={{ height: `${h}%` }} />
         ))}
       </div>
     );
@@ -55,7 +55,7 @@ function Preview({ kind }) {
     return (
       <div className={`${box} flex flex-col justify-center gap-2 p-6`}>
         <div className="max-w-[70%] rounded-2xl rounded-bl-sm bg-cream px-3 py-2 text-xs text-ink shadow-sticker">How can I sleep better?</div>
-        <div className="ml-auto max-w-[75%] rounded-2xl rounded-br-sm bg-accent px-3 py-2 text-xs text-white">Here are three small habits…</div>
+        <div className="ml-auto max-w-[75%] rounded-2xl rounded-br-sm bg-gradient-primary px-3 py-2 text-xs text-white">Here are three small habits…</div>
         <div className="flex gap-1 pl-2">{[0, 1, 2].map((d) => <span key={d} className="h-1.5 w-1.5 rounded-full bg-ink/30" />)}</div>
       </div>
     );
@@ -89,22 +89,22 @@ function ProjectCard({ p, i }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.7, delay: (i % 3) * 0.1, ease: [0.22, 1, 0.36, 1] }}
-      whileHover={{ y: -8, rotate: i % 2 ? 0.8 : -0.8, transition: { duration: 0.3 } }}
-      className="group flex flex-col rounded-[28px] border border-line bg-cream p-3 shadow-card transition-shadow duration-300 hover:shadow-lift"
+      whileHover={{ y: -6, transition: { duration: 0.3 } }}
+      className="group flex flex-col rounded-3xl border border-line bg-cream p-3 shadow-card transition-[border-color,box-shadow] duration-300 hover:border-accent/40 hover:shadow-lift"
     >
       <div className="aspect-[16/10]">
         <Preview kind={kindFor(p)} />
       </div>
       <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
-        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">{p.tags[0]}</span>
-        <h3 className="mt-2 font-display text-xl font-bold leading-snug tracking-tight text-ink">{p.title}</h3>
+        <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">{p.tags[0]}</span>
+        <h3 className="mt-2 font-display text-xl font-semibold leading-snug tracking-tight text-ink">{p.title}</h3>
         <p className={`mt-2 text-[15px] leading-relaxed ${open ? "" : "line-clamp-3"}`}>{p.description}</p>
         <div className="mt-4 flex flex-wrap gap-1.5">
           {p.tags.slice(1, 4).map((t) => (
-            <span key={t} className="rounded-full bg-sand/70 px-2.5 py-0.5 text-xs text-ink/75">{t}</span>
+            <span key={t} className="rounded-full border border-line bg-sand/60 px-2.5 py-0.5 font-mono text-[11px] text-muted">{t}</span>
           ))}
         </div>
-        <button type="button" onClick={() => setOpen((o) => !o)} className="mt-auto self-start pt-5 text-sm font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4">
+        <button type="button" onClick={() => setOpen((o) => !o)} className="mt-auto self-start pt-5 text-sm font-medium text-ink transition-colors hover:text-accent">
           {open ? "Show less" : "Read more"} <span aria-hidden="true">→</span>
         </button>
       </div>
@@ -116,7 +116,7 @@ export default function Projects() {
   return (
     <section id="work" className="relative py-20 sm:py-28">
       <div className="container">
-        <SectionTitle label="Selected work" before="Things I've" highlight="built" note="a few favourites from client and product work" />
+        <SectionTitle label="Selected work" before="Selected" highlight="projects" note="Client and product work across automation, data and AI." />
         <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((p, i) => (
             <ProjectCard key={p.title} p={p} i={i} />

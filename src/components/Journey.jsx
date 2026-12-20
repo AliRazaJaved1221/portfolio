@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import { journey, images } from "../data/siteContent";
-import { SectionTitle, CurvedArrow } from "./Doodles";
+import { SectionTitle } from "./Doodles";
 import Icon from "./Icons";
 
 // Builds one smooth, winding path through the given points.
@@ -19,21 +19,20 @@ function buildPath(points, top, bottom) {
 }
 
 function Photo({ item, side }) {
-  const tilt = side === "left" ? -4 : 4;
+  const tilt = side === "left" ? -2 : 2;
   return (
-    <div className="relative mx-auto w-[min(100%,250px)]" style={{ transform: `rotate(${tilt}deg)` }}>
-      <span className="tape -top-3 left-1/2 -translate-x-1/2 rotate-[-4deg]" />
+    <div className="relative mx-auto w-[min(100%,240px)]" style={{ transform: `rotate(${tilt}deg)` }}>
       <div className="polaroid">
         {item.photo ? (
-          <img src={item.photo} alt="" loading="lazy" className="aspect-[4/5] w-full rounded-[3px] object-cover" />
+          <img src={item.photo} alt="" loading="lazy" className="aspect-[4/5] w-full rounded-lg object-cover" />
         ) : (
-          <div className="grid aspect-[4/5] w-full place-items-center rounded-[3px] bg-sand/80 paper-texture">
-            <span className="grid h-20 w-20 place-items-center rounded-full bg-cream text-accent shadow-sticker">
+          <div className="dot-grid grid aspect-[4/5] w-full place-items-center rounded-lg bg-sand/80">
+            <span className="grid h-20 w-20 place-items-center rounded-2xl bg-gradient-primary text-white shadow-glow">
               <Icon name={item.icon} size={36} />
             </span>
           </div>
         )}
-        <span className="absolute inset-x-3 bottom-2 truncate text-center font-hand text-xl text-ink">{item.note}</span>
+        <span className="absolute inset-x-3 bottom-2.5 truncate text-center font-mono text-[11px] uppercase tracking-[0.16em] text-muted">{item.note}</span>
       </div>
     </div>
   );
@@ -41,11 +40,11 @@ function Photo({ item, side }) {
 
 function Card({ item }) {
   return (
-    <div className="rounded-2xl border border-line bg-cream p-5 shadow-card sm:p-6">
-      <p className="font-hand text-3xl leading-none text-accent">{item.year}</p>
-      <h3 className="mt-2 font-display text-xl font-bold leading-snug tracking-tight text-ink">{item.title}</h3>
+    <div className="card p-5 sm:p-6">
+      <p className="text-gradient font-display text-2xl font-semibold leading-none">{item.year}</p>
+      <h3 className="mt-3 font-display text-xl font-semibold leading-snug tracking-tight text-ink">{item.title}</h3>
       <p className="mt-1 text-[15px] text-ink/75">{item.org}</p>
-      <p className="mt-3 text-sm text-muted">{item.meta}</p>
+      <p className="mt-3 font-mono text-xs uppercase tracking-[0.12em] text-muted">{item.meta}</p>
     </div>
   );
 }
@@ -110,19 +109,23 @@ export default function Journey() {
     <section id="journey" className="relative py-20 sm:py-28">
       <div className="container">
         <div className="text-center">
-          <SectionTitle label="Journey" before="How I" highlight="got here" center />
-          <p className="mt-5 inline-flex items-center gap-2 font-hand text-2xl text-muted">
-            scroll down and follow the line <CurvedArrow className="h-7 w-10 rotate-[70deg]" />
-          </p>
+          <SectionTitle label="Journey" before="Experience &" highlight="education" center />
         </div>
 
         <div ref={wrapRef} className="relative mt-14 sm:mt-20">
           {geo.h > 0 && typeof window !== "undefined" && (
             <svg className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" viewBox={`0 0 ${geo.w} ${geo.h}`} aria-hidden="true">
-              <path d={geo.d} fill="none" stroke="rgb(var(--line))" strokeWidth="3" strokeDasharray="2 9" strokeLinecap="round" />
-              <motion.path ref={pathRef} d={geo.d} fill="none" stroke="rgb(var(--accent))" strokeWidth="3" strokeLinecap="round" style={{ pathLength: progress }} />
+              <defs>
+                <linearGradient id="journeyGradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#7c3aed" />
+                  <stop offset="50%" stopColor="#6366f1" />
+                  <stop offset="100%" stopColor="#0ea5e9" />
+                </linearGradient>
+              </defs>
+              <path d={geo.d} fill="none" stroke="rgb(var(--line))" strokeWidth="2" strokeLinecap="round" />
+              <motion.path ref={pathRef} d={geo.d} fill="none" stroke="url(#journeyGradient)" strokeWidth="2.5" strokeLinecap="round" style={{ pathLength: progress }} />
               {geo.points.map((p, i) => (
-                <circle key={i} cx={p.x} cy={p.y} r="7" fill={i <= reached ? "rgb(var(--accent))" : "rgb(var(--cream))"} stroke="rgb(var(--accent))" strokeWidth="2.5" style={{ transition: "fill 0.3s" }} />
+                <circle key={i} cx={p.x} cy={p.y} r="6" fill={i <= reached ? "rgb(var(--accent))" : "rgb(var(--paper))"} stroke="rgb(var(--accent))" strokeWidth="2" style={{ transition: "fill 0.3s" }} />
               ))}
             </svg>
           )}
@@ -132,7 +135,7 @@ export default function Journey() {
               alt=""
               aria-hidden="true"
               style={{ x: ax, y: ay }}
-              className="pointer-events-none absolute -left-5 -top-5 z-20 h-10 w-10 rounded-full border-[3px] border-cream object-cover shadow-lift"
+              className="pointer-events-none absolute -left-5 -top-5 z-20 h-10 w-10 rounded-full border-2 border-accent object-cover shadow-glow"
             />
           )}
 

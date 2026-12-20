@@ -20,9 +20,9 @@ module.exports = {
     },
     extend: {
       fontFamily: {
-        display: ["'Bricolage Grotesque'", "'DM Sans'", "sans-serif"],
-        sans: ["'DM Sans'", "sans-serif"],
-        hand: ["Caveat", "cursive"],
+        display: ["'Space Grotesk'", "Inter", "sans-serif"],
+        sans: ["Inter", "sans-serif"],
+        mono: ["'JetBrains Mono'", "monospace"],
       },
       colors: {
         paper: v("paper"),
@@ -32,23 +32,24 @@ module.exports = {
         muted: v("muted"),
         accent: v("accent"),
         "accent-soft": v("accent-soft"),
+        sky: v("sky"),
         line: v("line"),
       },
+      backgroundImage: {
+        "gradient-primary": "linear-gradient(135deg, #7c3aed 0%, #6366f1 50%, #0ea5e9 100%)",
+      },
       boxShadow: {
-        card: "0 1px 2px rgba(60,40,20,0.06), 0 10px 30px -12px rgba(60,40,20,0.18)",
-        lift: "0 2px 4px rgba(60,40,20,0.08), 0 24px 48px -18px rgba(60,40,20,0.28)",
-        polaroid: "0 2px 3px rgba(60,40,20,0.10), 0 18px 34px -14px rgba(60,40,20,0.35)",
-        sticker: "0 1px 0 rgba(255,255,255,0.7) inset, 0 6px 14px -6px rgba(60,40,20,0.30)",
+        card: "0 1px 0 rgba(255,255,255,0.04) inset, 0 12px 30px -16px rgba(0,0,0,0.6)",
+        lift: "0 1px 0 rgba(255,255,255,0.05) inset, 0 24px 48px -20px rgba(0,0,0,0.75)",
+        polaroid: "0 18px 40px -18px rgba(0,0,0,0.8)",
+        sticker: "0 1px 0 rgba(255,255,255,0.06) inset, 0 8px 18px -10px rgba(0,0,0,0.7)",
+        glow: "0 10px 30px -8px rgba(99,102,241,0.45)",
       },
       keyframes: {
-        loaderBar: { "0%": { transform: "scaleX(0)" }, "100%": { transform: "scaleX(1)" } },
         floaty: { "0%,100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-6px)" } },
-        wave: { "0%,60%,100%": { transform: "rotate(0deg)" }, "15%,45%": { transform: "rotate(16deg)" }, "30%": { transform: "rotate(-8deg)" } },
       },
       animation: {
-        "loader-bar": "loaderBar 1.1s cubic-bezier(0.65,0,0.35,1) forwards",
-        floaty: "floaty 4s ease-in-out infinite",
-        wave: "wave 2.4s ease-in-out infinite",
+        floaty: "floaty 5s ease-in-out infinite",
       },
     },
   },

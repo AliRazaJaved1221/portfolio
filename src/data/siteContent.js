@@ -43,13 +43,13 @@ export const navLinks = [
 // Polaroid stack in the About section. Click the front photo to cycle.
 export const polaroids = [
   { src: img("polaroid-coat.webp"), caption: `${experience[0].role} @ ${experience[0].org}` },
-  { src: img("polaroid-outdoor.webp"), caption: "Automation builder" },
+  { src: img("polaroid-outdoor.webp"), caption: "Automation and AI" },
   { src: img("polaroid-park.webp"), caption: `Based in ${profile.location.split(",")[0]}` },
 ];
 
 export const aboutCards = about.stats;
 
-// Journey timeline, oldest first. `photo` makes a taped polaroid;
+// Journey timeline, oldest first. `photo` shows a photo card;
 // `icon` draws an illustrated card instead.
 export const journey = [
   {
@@ -57,7 +57,7 @@ export const journey = [
     title: education[0].degree.split(" — ")[0],
     org: education[0].org,
     meta: education[0].date,
-    note: "where it all started",
+    note: "Computer science",
     icon: "cap",
   },
   {
@@ -65,7 +65,7 @@ export const journey = [
     title: certificates[1].name,
     org: certificates[1].org,
     meta: certificates[1].date,
-    note: "learned freelancing",
+    note: "Freelancing",
     icon: "spark",
   },
   {
@@ -73,7 +73,7 @@ export const journey = [
     title: certificates[0].name,
     org: certificates[0].org,
     meta: certificates[0].date,
-    note: "networking basics",
+    note: "Networking",
     icon: "network",
   },
   {
@@ -81,7 +81,7 @@ export const journey = [
     title: experience[1].role,
     org: experience[1].org,
     meta: experience[1].date,
-    note: "my first dev role",
+    note: "Frontend engineering",
     photo: img("polaroid-outdoor.webp"),
   },
   {
@@ -89,7 +89,7 @@ export const journey = [
     title: experience[0].role,
     org: experience[0].org,
     meta: experience[0].date,
-    note: "health chatbots with AI",
+    note: "AI and full-stack",
     photo: img("polaroid-coat.webp"),
   },
 ];

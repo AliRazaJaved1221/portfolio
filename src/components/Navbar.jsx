@@ -22,7 +22,7 @@ export default function Navbar() {
         }`}
       >
         <a href="#hero" className="flex items-center gap-2.5" aria-label="Back to top">
-          <img src={images.avatar} alt="" width="36" height="36" className="h-9 w-9 rounded-full border-2 border-cream object-cover shadow-sm" />
+          <img src={images.avatar} alt="" width="36" height="36" className="h-9 w-9 rounded-full border border-line object-cover" />
           <span className="font-display text-xl font-bold tracking-tight text-ink">
             {firstName.toLowerCase()}
             <span className="text-accent">.</span>
@@ -34,14 +34,14 @@ export default function Navbar() {
             <li key={l.id}>
               <a href={`#${l.id}`} className="group relative rounded-full px-3 py-2 text-sm font-medium text-ink/75 transition-colors hover:text-ink">
                 {l.label}
-                <span className="absolute inset-x-3 bottom-1 h-[2px] origin-left scale-x-0 rounded-full bg-accent transition-transform duration-300 group-hover:scale-x-100" />
+                <span className="absolute inset-x-3 bottom-1 h-[2px] origin-left scale-x-0 rounded-full bg-gradient-primary transition-transform duration-300 group-hover:scale-x-100" />
               </a>
             </li>
           ))}
         </ul>
 
         <a href="#contact" className="btn-accent hidden !px-5 !py-2 text-sm md:inline-flex">
-          Let's chat <span aria-hidden="true">✦</span>
+          Let's talk
         </a>
 
         <button
@@ -65,12 +65,12 @@ export default function Navbar() {
           >
             <div className="flex flex-col gap-1 rounded-3xl border border-line bg-cream p-3 shadow-lift">
               {navLinks.map((l) => (
-                <a key={l.id} href={`#${l.id}`} onClick={() => setOpen(false)} className="rounded-2xl px-4 py-3 font-medium text-ink hover:bg-sand/60">
+                <a key={l.id} href={`#${l.id}`} onClick={() => setOpen(false)} className="rounded-2xl px-4 py-3 font-medium text-ink hover:bg-sand">
                   {l.label}
                 </a>
               ))}
               <a href="#contact" onClick={() => setOpen(false)} className="btn-accent mt-1">
-                Let's chat ✦
+                Let's talk
               </a>
             </div>
           </motion.div>

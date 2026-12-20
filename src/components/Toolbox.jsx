@@ -2,14 +2,14 @@ import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from
 import { motion } from "framer-motion";
 import { FiShuffle } from "react-icons/fi";
 import { stickers } from "../data/siteContent";
-import { SectionTitle, CurvedArrow } from "./Doodles";
+import { SectionTitle } from "./Doodles";
 
 const STYLES = [
-  "bg-cream text-ink border border-line",
-  "bg-accent text-white",
-  "bg-ink text-paper",
   "bg-sand text-ink border border-line",
+  "bg-gradient-primary text-white",
   "bg-cream text-ink border border-line",
+  "bg-accent/10 text-accent border border-accent/30",
+  "bg-sand text-ink border border-line",
 ];
 
 function shuffled(n) {
@@ -39,7 +39,7 @@ function layout(w, widths, seedOrder) {
     const jx = (Math.random() - 0.5) * Math.max(0, cellW - sw) * 0.8;
     const jy = (Math.random() - 0.5) * rowH * 0.35;
     const x = Math.min(Math.max(pad, pad + c * cellW + (cellW - sw) / 2 + jx), w - pad - sw);
-    pos[stickerIdx] = { x, y: pad + r * rowH + rowH * 0.2 + jy, rotate: (Math.random() - 0.5) * 14 };
+    pos[stickerIdx] = { x, y: pad + r * rowH + rowH * 0.2 + jy, rotate: (Math.random() - 0.5) * 6 };
   });
   return { pos, h: pad * 2 + rows * rowH };
 }
@@ -79,7 +79,7 @@ export default function Toolbox() {
     <section id="toolbox" className="relative py-20 sm:py-28">
       <div className="container">
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
-          <SectionTitle label="Toolbox" before="Things I'm" highlight="good at" />
+          <SectionTitle label="Toolbox" before="Skills &" highlight="tools" />
           <button type="button" onClick={arrange} className="btn-outline !py-2.5 text-sm">
             Shuffle <FiShuffle />
           </button>
@@ -87,7 +87,7 @@ export default function Toolbox() {
 
         <div
           ref={boardRef}
-          className="dot-grid relative mt-10 overflow-hidden rounded-[32px] border border-line bg-gradient-to-br from-cream via-paper to-sand/70 shadow-card"
+          className="dot-grid relative mt-10 overflow-hidden rounded-3xl border border-line bg-cream/60 shadow-card"
           style={{ height: state.h, transition: "height 0.4s ease" }}
         >
           {stickers.map((s, i) => {
@@ -105,7 +105,7 @@ export default function Toolbox() {
                 initial={false}
                 animate={{ x: p.x, y: p.y, rotate: p.rotate, opacity: ready ? 1 : 0 }}
                 transition={{ type: "spring", stiffness: 170, damping: 16, mass: 0.8, delay: ready ? (i % 8) * 0.015 : 0 }}
-                className={`absolute left-0 top-0 cursor-grab select-none whitespace-nowrap rounded-xl px-3.5 py-2 text-[13px] font-semibold shadow-sticker sm:px-4 sm:text-sm ${STYLES[i % STYLES.length]}`}
+                className={`absolute left-0 top-0 cursor-grab select-none whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-medium shadow-sticker sm:px-4 sm:py-2 sm:text-sm ${STYLES[i % STYLES.length]}`}
                 style={{ touchAction: "none" }}
               >
                 {s}
@@ -113,10 +113,7 @@ export default function Toolbox() {
             );
           })}
         </div>
-        <p className="mt-4 flex items-center justify-end gap-2 font-hand text-xl text-accent">
-          drag the stickers around, or hit shuffle
-          <CurvedArrow className="h-7 w-10 -rotate-90" />
-        </p>
+        <p className="mt-4 text-right font-mono text-[11px] uppercase tracking-[0.18em] text-muted">Drag the skills around, or press Shuffle</p>
       </div>
     </section>
   );

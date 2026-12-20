@@ -7,7 +7,7 @@ export default function Footer() {
       <p>
         © {new Date().getFullYear()} {profile.name}
       </p>
-      <p className="font-hand text-xl text-ink">made with care in {profile.location.split(",")[0]}</p>
+      <p className="font-mono text-xs uppercase tracking-[0.16em]">{profile.role} · {profile.location}</p>
       <a href="#hero" className="font-medium text-ink hover:text-accent">
         Back to top ↑
       </a>

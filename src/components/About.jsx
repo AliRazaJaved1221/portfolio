@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { polaroids, about, aboutCards } from "../data/siteContent";
-import { SectionTitle, CurvedArrow, reveal } from "./Doodles";
+import { SectionTitle, reveal } from "./Doodles";
 
 const SPOTS = [
-  { rotate: -3, x: 0, y: 0 },
-  { rotate: 6, x: 26, y: 10 },
-  { rotate: -9, x: -24, y: 16 },
+  { rotate: -2, x: 0, y: 0 },
+  { rotate: 4, x: 18, y: 8 },
+  { rotate: -5, x: -16, y: 12 },
 ];
 
 function PolaroidStack() {
@@ -48,16 +48,13 @@ function PolaroidStack() {
               whileHover={depth === 0 ? { y: -6, rotate: spot.rotate - 1 } : undefined}
               transition={{ type: "spring", stiffness: 240, damping: 22 }}
             >
-              <img src={p.src} alt="" loading="lazy" className="min-h-0 w-full flex-1 rounded-[3px] object-cover" draggable="false" />
-              <span className="absolute inset-x-3 bottom-2 truncate text-center font-hand text-xl text-ink">{p.caption}</span>
+              <img src={p.src} alt="" loading="lazy" className="min-h-0 w-full flex-1 rounded-lg object-cover" draggable="false" />
+              <span className="absolute inset-x-3 bottom-2.5 truncate text-center font-mono text-[11px] uppercase tracking-[0.16em] text-muted">{p.caption}</span>
             </motion.button>
           );
         })}
       </div>
-      <div className="mt-10 flex items-center justify-center gap-2 font-hand text-xl text-accent">
-        <CurvedArrow className="h-7 w-10 -rotate-[100deg]" />
-        tap the photo to flip through
-      </div>
+      <p className="mt-8 text-center font-mono text-[11px] uppercase tracking-[0.18em] text-muted">Click the photo to see the next one</p>
     </div>
   );
 }
@@ -79,9 +76,9 @@ export default function About() {
           </motion.div>
           <dl className="mt-8 grid grid-cols-2 gap-3 sm:gap-4">
             {aboutCards.map((c, i) => (
-              <motion.div key={c.label} {...reveal(i + 2)} className="rounded-2xl border border-line bg-cream p-4 shadow-card sm:p-5">
-                <dd className="font-display text-lg font-bold leading-tight tracking-tight text-accent sm:text-2xl">{c.value}</dd>
-                <dt className="mt-1 text-xs text-muted sm:text-sm">{c.label}</dt>
+              <motion.div key={c.label} {...reveal(i + 2)} className="card p-4 sm:p-5">
+                <dd className="font-display text-lg font-semibold leading-tight tracking-tight text-ink sm:text-2xl">{c.value}</dd>
+                <dt className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted sm:text-[11px]">{c.label}</dt>
               </motion.div>
             ))}
           </dl>

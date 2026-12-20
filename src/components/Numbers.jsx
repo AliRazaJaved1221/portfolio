@@ -1,7 +1,7 @@
 import React, { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { numbers } from "../data/siteContent";
-import { SectionTitle, Sparkle } from "./Doodles";
+import { SectionTitle } from "./Doodles";
 
 // One rolling digit: a column of 0–9 that slides to the right number,
 // like an odometer. Only transform changes, so it stays smooth on phones.
@@ -28,17 +28,16 @@ function Counter({ value, suffix, label, i }) {
   const digits = String(value).split("").map(Number);
   return (
     <div ref={ref} className="flex flex-col items-center text-center">
-      <div className="flex items-start font-display text-[clamp(3.5rem,12vw,6.5rem)] font-extrabold tracking-[-0.04em] text-ink" aria-label={`${value}${suffix}`}>
+      <div className="flex items-start font-display text-[clamp(3.2rem,11vw,5.5rem)] font-bold tracking-[-0.04em] text-ink" aria-label={`${value}${suffix}`}>
         <span aria-hidden="true" className="flex">
           {digits.map((d, k) => (
             <Digit key={k} d={d} on={on} delay={i * 0.12 + k * 0.08} />
           ))}
         </span>
-        {suffix && <span aria-hidden="true" className="leading-none text-accent">{suffix}</span>}
-        <Sparkle className="ml-1 mt-2 h-5 w-5 text-accent/80" />
+        {suffix && <span aria-hidden="true" className="text-gradient leading-none">{suffix}</span>}
       </div>
-      <span className="mt-3 h-[2px] w-16 rounded-full bg-line" />
-      <p className="mt-3 text-sm font-medium text-muted">{label}</p>
+      <span className="mt-4 h-[2px] w-16 rounded-full bg-gradient-primary opacity-70" />
+      <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">{label}</p>
     </div>
   );
 }
