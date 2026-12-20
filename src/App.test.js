@@ -2,9 +2,8 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import { act } from "react";
 
-// Smoke test: the whole page renders without crashing. jsdom has no
-// WebGL, so this covers every section and the CSS backdrop; the 3D
-// scene itself is skipped, exactly as on a device without WebGL.
+// Smoke test: the whole page renders without crashing and every
+// section is on the page.
 beforeAll(() => {
   global.IS_REACT_ACT_ENVIRONMENT = true;
   window.matchMedia = (query) => ({
@@ -24,6 +23,11 @@ beforeAll(() => {
     }
   };
   window.scrollTo = () => {};
+  window.ResizeObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
 });
 
 jest.mock("lenis", () =>
@@ -38,10 +42,12 @@ test("renders every section of the portfolio", async () => {
   await act(async () => {
     root.render(<App />);
   });
-  ["hero", "about", "skills", "projects", "experience", "education", "certificates", "contact"].forEach((id) => {
+  ["hero", "about", "work", "journey", "toolbox", "numbers", "contact"].forEach((id) => {
     expect(container.querySelector(`#${id}`)).not.toBeNull();
   });
-  expect(container.textContent).toContain("Selected Projects");
+  expect(container.textContent).toContain("Selected work");
+  expect(container.textContent).toContain("FalkorDB");
+  expect(container.querySelector('a[href^="https://wa.me/"]')).not.toBeNull();
   expect(container.textContent).toContain("Databiqs");
   act(() => root.unmount());
 });

@@ -1,76 +1,88 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { FiBriefcase, FiMapPin } from "react-icons/fi";
-import SectionHeading from "./SectionHeading";
-import AnimatedIcon from "./AnimatedIcon";
-import TiltCard from "./TiltCard";
-import { popUp } from "../lib/motion";
-import { about, profile } from "../data/portfolioData";
+import { polaroids, about, aboutCards } from "../data/siteContent";
+import { SectionTitle, reveal } from "./Doodles";
+
+const SPOTS = [
+  { rotate: -2, x: 0, y: 0 },
+  { rotate: 4, x: 18, y: 8 },
+  { rotate: -5, x: -16, y: 12 },
+];
+
+function PolaroidStack() {
+  const [order, setOrder] = useState(polaroids.map((_, i) => i));
+  const [leaving, setLeaving] = useState(null);
+
+  const next = () => {
+    if (leaving !== null) return;
+    const front = order[0];
+    setLeaving(front);
+    setTimeout(() => {
+      setOrder((o) => [...o.slice(1), o[0]]);
+      setLeaving(null);
+    }, 320);
+  };
+
+  return (
+    <div className="relative mx-auto w-full max-w-[340px] sm:max-w-[380px]">
+      <div className="relative aspect-[4/5]">
+        {polaroids.map((p, i) => {
+          const depth = order.indexOf(i);
+          const spot = SPOTS[depth] || SPOTS[SPOTS.length - 1];
+          const isLeaving = leaving === i;
+          return (
+            <motion.button
+              type="button"
+              key={p.caption}
+              onClick={depth === 0 ? next : undefined}
+              tabIndex={depth === 0 ? 0 : -1}
+              aria-label={depth === 0 ? `Photo: ${p.caption}. Show next photo` : undefined}
+              aria-hidden={depth !== 0}
+              className={`polaroid absolute inset-0 flex flex-col text-left ${depth === 0 ? "cursor-pointer" : "cursor-default"}`}
+              style={{ zIndex: polaroids.length - depth }}
+              animate={
+                isLeaving
+                  ? { x: "70%", y: -20, rotate: 14, scale: 0.98 }
+                  : { x: spot.x, y: spot.y, rotate: spot.rotate, scale: 1 - depth * 0.03 }
+              }
+              whileHover={depth === 0 ? { y: -6, rotate: spot.rotate - 1 } : undefined}
+              transition={{ type: "spring", stiffness: 240, damping: 22 }}
+            >
+              <img src={p.src} alt="" loading="lazy" className="min-h-0 w-full flex-1 rounded-lg object-cover" draggable="false" />
+              <span className="absolute inset-x-3 bottom-2.5 truncate text-center font-mono text-[11px] uppercase tracking-[0.16em] text-muted">{p.caption}</span>
+            </motion.button>
+          );
+        })}
+      </div>
+      <p className="mt-8 text-center font-mono text-[11px] uppercase tracking-[0.18em] text-muted">Click the photo to see the next one</p>
+    </div>
+  );
+}
 
 export default function About() {
   return (
-    <section id="about" className="container py-24 sm:py-32">
-      <SectionHeading eyebrow="Say hello // 01" title="About" />
-
-      <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-5">
-        {/* Bio Text */}
-        <motion.div
-          variants={popUp(0)}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.4 }}
-          className="space-y-4 md:col-span-3"
-        >
-          {/* Waving hello beside the bio heading */}
-          <div className="flex items-center gap-3 mb-2">
-            <AnimatedIcon emoji="👋" variant="wave" size={30} />
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-violet-300">
-              Hey there!
-            </span>
-          </div>
-
-          {about.bio.map((p, i) => (
-            <p key={i} className="text-lg leading-relaxed text-fog-200">
-              {p}
-            </p>
-          ))}
+    <section id="about" className="relative py-20 sm:py-28">
+      <div className="container grid grid-cols-1 items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <motion.div {...reveal(0)} className="min-w-0">
+          <PolaroidStack />
         </motion.div>
 
-        {/* Stats card with animated icons */}
-        <motion.div
-          variants={popUp(1)}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.4 }}
-          className="md:col-span-2"
-        >
-          <TiltCard className="rounded-3xl p-6" max={7} depth={20}>
-          <div className="flex items-center gap-2 mb-4">
-            <AnimatedIcon icon={FiBriefcase} variant="bounce" size={18} color="#ff6b4a" />
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-coral-500">
-              System readout
-            </p>
-          </div>
-          <dl className="grid grid-cols-2 gap-6">
-            {about.stats.map((s) => (
-              <div key={s.label}>
-                <dt className="font-mono text-[11px] uppercase tracking-wide text-fog-300">
-                  {s.label}
-                </dt>
-                <dd className="mt-1 font-display text-xl font-semibold text-fog-50 sm:text-2xl">
-                  {s.value}
-                </dd>
-              </div>
+        <div className="min-w-0">
+          <SectionTitle label="About me" before="A little" highlight="about me" />
+          <motion.div {...reveal(1)} className="mt-8 space-y-4 text-base leading-relaxed sm:text-[17px]">
+            {about.bio.map((p) => (
+              <p key={p.slice(0, 24)}>{p}</p>
+            ))}
+          </motion.div>
+          <dl className="mt-8 grid grid-cols-2 gap-3 sm:gap-4">
+            {aboutCards.map((c, i) => (
+              <motion.div key={c.label} {...reveal(i + 2)} className="card p-4 sm:p-5">
+                <dd className="font-display text-lg font-semibold leading-tight tracking-tight text-ink sm:text-2xl">{c.value}</dd>
+                <dt className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted sm:text-[11px]">{c.label}</dt>
+              </motion.div>
             ))}
           </dl>
-
-          {/* Location */}
-          <div className="mt-6 flex items-center gap-2 border-t border-white/10 pt-4">
-            <AnimatedIcon icon={FiMapPin} variant="bounce" size={16} color="#8b5cf6" />
-            <span className="text-sm text-fog-300">{profile.location}</span>
-          </div>
-          </TiltCard>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

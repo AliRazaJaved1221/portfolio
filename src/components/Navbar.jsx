@@ -1,164 +1,78 @@
 import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
-import { HiMenu, HiX } from "react-icons/hi";
-import { profile } from "../data/portfolioData";
-
-const LINKS = [
-  { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
-  { id: "education", label: "Education" },
-  { id: "certificates", label: "Certificates" },
-  { id: "contact", label: "Contact" },
-];
+import { AnimatePresence, motion } from "framer-motion";
+import { HiMenuAlt3, HiX } from "react-icons/hi";
+import { images, firstName, navLinks } from "../data/siteContent";
 
 export default function Navbar() {
-  const [active, setActive] = useState("about");
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.001 });
-
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
-      { rootMargin: "-45% 0px -45% 0px" }
-    );
-    LINKS.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      observer.disconnect();
-    };
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? "py-3" : "py-5"
-      }`}
-    >
-      {/* Scroll progress indicator */}
-      <motion.div
-        style={{ scaleX: progress }}
-        className="absolute inset-x-0 top-0 h-[2px] origin-left bg-gradient-primary"
-      />
-
+    <header className="fixed inset-x-0 top-0 z-50">
       <nav
-        className={`container flex items-center justify-between rounded-full px-4 py-2.5 transition-colors duration-300 sm:px-5 ${
-          scrolled ? "border border-white/10 bg-night-900/90 shadow-soft" : "border border-transparent"
+        className={`container flex items-center justify-between transition-all duration-300 ${
+          scrolled ? "mt-3 rounded-full border border-line bg-cream/95 py-2 shadow-card" : "mt-0 border border-transparent py-4"
         }`}
       >
-        <a
-          href="#hero"
-          data-cursor-hover
-          className="font-display text-lg font-semibold tracking-tight text-fog-50 transition-transform hover:scale-105"
-        >
-          {profile.name.split(" ")[0]}
-          <span className="text-coral-500">.</span>
+        <a href="#hero" className="flex items-center gap-2.5" aria-label="Back to top">
+          <img src={images.avatar} alt="" width="36" height="36" className="h-9 w-9 rounded-full border border-line object-cover" />
+          <span className="font-display text-xl font-bold tracking-tight text-ink">
+            {firstName.toLowerCase()}
+            <span className="text-accent">.</span>
+          </span>
         </a>
 
-        <ul className="hidden items-center gap-1 lg:flex">
-          {LINKS.map(({ id, label }) => (
-            <li key={id}>
-              <a
-                href={`#${id}`}
-                data-cursor-hover
-                className={`relative rounded-full px-3 py-2 font-mono text-[11px] uppercase tracking-wider transition-colors ${
-                  active === id ? "text-white" : "text-fog-200 hover:text-fog-50"
-                }`}
-              >
-                {active === id && (
-                  <motion.span
-                    layoutId="nav-pill"
-                    className="absolute inset-0 -z-10 rounded-full bg-gradient-primary"
-                    transition={{ type: "spring", stiffness: 350, damping: 30 }}
-                  />
-                )}
-                {label}
+        <ul className="hidden items-center gap-1 md:flex">
+          {navLinks.map((l) => (
+            <li key={l.id}>
+              <a href={`#${l.id}`} className="group relative rounded-full px-3 py-2 text-sm font-medium text-ink/75 transition-colors hover:text-ink">
+                {l.label}
+                <span className="absolute inset-x-3 bottom-1 h-[2px] origin-left scale-x-0 rounded-full bg-gradient-primary transition-transform duration-300 group-hover:scale-x-100" />
               </a>
             </li>
           ))}
         </ul>
 
-        <a
-          href="#contact"
-          data-cursor-hover
-          className="btn-shine hidden rounded-full border border-white/15 px-4 py-2 font-mono text-xs uppercase tracking-wider text-fog-50 transition-all duration-300 hover:-translate-y-0.5 hover:border-violet-400/60 hover:bg-white/[0.08] hover:shadow-glow-violet lg:inline-block"
-        >
-          <span>Say hello</span>
+        <a href="#contact" className="btn-accent hidden !px-5 !py-2 text-sm md:inline-flex">
+          Let's talk
         </a>
 
         <button
-          aria-label="Toggle menu"
+          className="grid h-10 w-10 place-items-center rounded-full border border-line bg-cream text-xl text-ink md:hidden"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
-          data-cursor-hover
-          className="text-2xl text-fog-50 lg:hidden"
         >
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.span
-              key={open ? "close" : "open"}
-              initial={{ opacity: 0, rotate: -45 }}
-              animate={{ opacity: 1, rotate: 0 }}
-              exit={{ opacity: 0, rotate: 45 }}
-              transition={{ duration: 0.2 }}
-              className="flex"
-            >
-              {open ? <HiX /> : <HiMenu />}
-            </motion.span>
-          </AnimatePresence>
+          {open ? <HiX /> : <HiMenuAlt3 />}
         </button>
       </nav>
 
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.25 }}
-            className="container mt-2 lg:hidden"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="container mt-2 md:hidden"
           >
-            <motion.div
-              initial="hidden"
-              animate="show"
-              variants={{ hidden: {}, show: { transition: { staggerChildren: 0.05 } } }}
-              className="flex flex-col gap-1 rounded-3xl border border-white/10 bg-night-900 p-3 shadow-soft-lg"
-            >
-              {LINKS.map(({ id, label }) => (
-                <motion.a
-                  key={id}
-                  href={`#${id}`}
-                  onClick={() => setOpen(false)}
-                  variants={{ hidden: { opacity: 0, x: -12 }, show: { opacity: 1, x: 0 } }}
-                  className={`rounded-2xl px-4 py-3 font-mono text-sm uppercase tracking-wider transition-colors ${
-                    active === id ? "bg-violet-500/15 text-violet-300" : "text-fog-200 hover:bg-white/[0.06] hover:text-fog-50"
-                  }`}
-                >
-                  {label}
-                </motion.a>
+            <div className="flex flex-col gap-1 rounded-3xl border border-line bg-cream p-3 shadow-lift">
+              {navLinks.map((l) => (
+                <a key={l.id} href={`#${l.id}`} onClick={() => setOpen(false)} className="rounded-2xl px-4 py-3 font-medium text-ink hover:bg-sand">
+                  {l.label}
+                </a>
               ))}
-              <motion.a
-                href="#contact"
-                onClick={() => setOpen(false)}
-                variants={{ hidden: { opacity: 0, x: -12 }, show: { opacity: 1, x: 0 } }}
-                className="mt-1 rounded-2xl bg-gradient-primary px-4 py-3 text-center font-mono text-sm uppercase tracking-wider text-white"
-              >
-                Say hello
-              </motion.a>
-            </motion.div>
+              <a href="#contact" onClick={() => setOpen(false)} className="btn-accent mt-1">
+                Let's talk
+              </a>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

@@ -1,76 +1,58 @@
 # Ali Raza Javed — Portfolio
 
-A clean, professional dark one-page portfolio built with React,
-Tailwind CSS and framer-motion. It is tuned to stay smooth on mid-range
-phones.
+A playful, scrapbook-style one-page portfolio built with React, Tailwind CSS
+and framer-motion: warm paper background, hand-drawn underlines,
+Polaroid photos and lots of small interactions.
 
-## Highlights
+## Sections
 
-- **3D code card** in the hero (`Hero.jsx`): a layered card in real CSS 3D
-  space that tilts toward the mouse on desktop. Pure CSS transforms, no
-  WebGL.
-- **3D tilt cards** (`src/components/TiltCard.jsx`) with a cursor-following
-  glare, used for projects, skills, certificates and the about card.
-  Phones get flat cards.
-- **Calm background** (`src/components/Backdrop.jsx`): a faint grid and one
-  soft light at the top of the page, drawn with static gradients.
-- **Motion**: word-by-word headline reveal, scroll reveals, tech marquees,
-  a scroll progress bar, and smooth scrolling with Lenis on mouse and
-  trackpad.
+- **Intro screen** (`Loader.jsx`): avatar, a handwritten hello and a thin
+  progress line. Shown once per visit.
+- **Hero** (`Hero.jsx`): big name with a hand-drawn underline, stats,
+  two buttons, and a cut-out portrait that leans toward the cursor on
+  desktop while the shapes behind it move the other way.
+- **About** (`About.jsx`): a stack of Polaroids; tap the front one to
+  send it to the back. Bio and four info cards beside it.
+- **Work** (`Projects.jsx`): project cards with small drawn previews.
+- **Journey** (`Journey.jsx`): a winding line that draws itself as you
+  scroll, with an avatar travelling along it past taped Polaroids.
+- **Toolbox** (`Toolbox.jsx`): every skill as a draggable sticker, with a
+  Shuffle button. Works with touch too.
+- **Milestones** (`Milestones.jsx`), **By the numbers** (`Numbers.jsx`,
+  odometer-style counters) and **Contact** (`Contact.jsx`, copy-email
+  button and social links).
+
+## Editing
+
+- Facts (name, bio, skills, projects, experience, education,
+  certificates, links): `src/data/portfolioData.js`
+- Layout copy, photos, captions, journey entries and milestones:
+  `src/data/siteContent.js`
+- Colors: the CSS variables at the top of `src/index.css`. Change
+  `--accent` to recolor every underline, button and the journey line.
+- Photos: `public/images/`.
+
+### Making the hero face actually turn
+
+The portrait leans toward the cursor using one photo. To make the face
+turn left and right, add two more photos in the same pose and
+background, looking left and right, and set `images.portrait.left` and
+`images.portrait.right` in `src/data/siteContent.js`. The hero fades
+between them as the cursor moves.
 
 ## Performance
 
-- No three.js or WebGL, so there is no large 3D bundle to download.
-- No `backdrop-filter` blur on cards and no animated blur blobs, the two
-  effects that slow phones down most.
-- Icon animations play once when they come into view (and on hover)
-  instead of looping forever.
-- Skill bars animate with `transform`, not `width`, so they never trigger
-  layout.
-- Phones keep native scrolling; Lenis only runs with a mouse or trackpad.
-- Visitors with the OS "reduce motion" setting get no animations.
+- Animations change only `transform` and `opacity`, and the shapes are
+  plain CSS and SVG: no WebGL, no blur filters, no video.
+- Photos are compressed WebP (the hero portrait is about 35 kB).
+- Phones keep native scrolling; Lenis smooth scrolling only runs with a
+  mouse or trackpad. The reduce-motion setting turns animations off.
 
-## Editing content
-
-All content (name, bio, skills, projects, experience, education,
-certificates, email and social links) lives in:
-
-```
-src/data/portfolioData.js
-```
-
-Colors, fonts and animation keyframes are in `tailwind.config.js`.
-
-## Run it
+## Run, test, build
 
 ```bash
 npm install
-npm start
-```
-
-Then open http://localhost:3000.
-
-## Test and build
-
-```bash
-npm test -- --watchAll=false   # smoke test: every section renders
-npm run build                  # static build in /build
-```
-
-## Structure
-
-```
-src/
-  components/
-    Backdrop.jsx           static grid + light at the top of the page
-    TiltCard.jsx           3D tilt + glare glass card
-    CustomCursor.jsx       custom cursor (mouse devices only)
-    Navbar.jsx             sticky nav with scroll-spy and progress bar
-    Hero.jsx  About.jsx  Skills.jsx  Projects.jsx  Experience.jsx
-    Education.jsx  Certificates.jsx  Contact.jsx  Footer.jsx
-    SectionHeading.jsx     shared numbered section heading
-    AnimatedIcon.jsx       small looping icon animations
-  data/portfolioData.js    <- your content
-  lib/                     motion variants, smooth scroll, reduced-motion check, contact form
-  App.js  index.js  index.css
+npm start                       # http://localhost:3000
+npm test -- --watchAll=false    # smoke test: every section renders
+npm run build                   # static build in /build
 ```
