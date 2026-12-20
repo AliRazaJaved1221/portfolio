@@ -33,7 +33,7 @@ function PolaroidStack() {
           return (
             <motion.button
               type="button"
-              key={p.src}
+              key={p.caption}
               onClick={depth === 0 ? next : undefined}
               tabIndex={depth === 0 ? 0 : -1}
               aria-label={depth === 0 ? `Photo: ${p.caption}. Show next photo` : undefined}

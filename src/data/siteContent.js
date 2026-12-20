@@ -38,9 +38,9 @@ export const navLinks = [
 
 // Polaroid stack in the About section. Click the front photo to cycle.
 export const polaroids = [
-  { src: img("polaroid-coat.webp"), caption: `${experience[0].role} @ ${experience[0].org}` },
-  { src: img("polaroid-outdoor.webp"), caption: "Automation and AI" },
-  { src: img("polaroid-park.webp"), caption: `Based in ${profile.location.split(",")[0]}` },
+  { src: img("polaroid-coat.webp"), caption: "Software Engineer" },
+  { src: img("polaroid-coat.webp"), caption: "Full Stack Developer" },
+  { src: img("polaroid-coat.webp"), caption: "AI Automation Engineer" },
 ];
 
 export const aboutCards = about.stats;
