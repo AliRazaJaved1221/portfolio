@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { projects } from "../data/siteContent";
+import { projects, projectImage } from "../data/siteContent";
 import { SectionTitle } from "./Doodles";
 
 // Small hand-built previews, one per kind of project, so each card has
@@ -93,7 +93,11 @@ function ProjectCard({ p, i }) {
       className="group flex flex-col rounded-3xl border border-line bg-cream p-3 shadow-card transition-[border-color,box-shadow] duration-300 hover:border-accent/40 hover:shadow-lift"
     >
       <div className="aspect-[16/10]">
-        <Preview kind={kindFor(p)} />
+        {projectImage(p.title) ? (
+          <img src={projectImage(p.title)} alt={`${p.title} preview`} loading="lazy" className="h-full w-full rounded-2xl border border-line object-cover" />
+        ) : (
+          <Preview kind={kindFor(p)} />
+        )}
       </div>
       <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
         <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">{p.tags[0]}</span>

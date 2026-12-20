@@ -26,11 +26,7 @@ export const shortName = profile.name.split(" ").slice(0, 2).join(" ");
 const startYear = 2024; // first engineering role (Xeven Solutions, May 2024)
 const yearsShipping = Math.max(1, new Date().getFullYear() - startYear);
 
-export const heroStats = [
-  { value: `${yearsShipping}+`, label: "years shipping" },
-  { value: `${projects.length}`, label: "projects built" },
-  { value: `${experience.length}`, label: "companies" },
-];
+export const heroStats = [{ value: `${yearsShipping}+`, label: "years shipping" }];
 
 export const navLinks = [
   { id: "about", label: "About" },
@@ -104,15 +100,27 @@ export const milestones = [
   { icon: "network", title: certificates[0].name, text: certificates[0].org, href: "#journey" },
   { icon: "brain", title: "AI agents", text: "Knowledge retrieval with FalkorDB and Cypher", href: "#work" },
   { icon: "bolt", title: "Automation", text: "GHL, Make.com, n8n and Zapier workflows", href: "#work" },
-  { icon: "heart", title: "Wellness Core AI", text: "Health chat and document processing", href: "#work" },
+  { icon: "heart", title: "Health Chatbot", text: "Health chat and document processing", href: "#work" },
   { icon: "spark", title: certificates[1].name, text: certificates[1].org, href: "#journey" },
 ];
 
 export const numbers = [
   { value: yearsShipping, suffix: "+", label: "Years of engineering" },
-  { value: projects.length, suffix: "", label: "Projects shipped" },
   { value: stickers.length, suffix: "", label: "Tools in the toolbox" },
-  { value: certificates.length, suffix: "", label: "Certificates earned" },
 ];
+
+// Project card pictures, by project title. Put an image in
+// public/images/projects/ and add its file name here; projects without
+// one keep the drawn preview.
+export const projectImages = {
+  "Automation Builder": null,
+  "Airtable Automation Developer": null,
+  "QuickBooks Automated Reporting Pipeline": null,
+  "AI Agents": null,
+  "Health Chatbot": null,
+  "Online Pets Buying and Selling Store": null,
+};
+export const projectImage = (title) =>
+  projectImages[title] ? `${process.env.PUBLIC_URL}/images/projects/${projectImages[title]}` : null;
 
 export { profile, about, projects, experience };

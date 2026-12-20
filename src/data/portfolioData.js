@@ -100,7 +100,7 @@ export const projects = [
     tags: ["FalkorDB", "Cypher", "Knowledge Management", "AI Agents"],
   },
   {
-    title: "Wellness Core AI",
+    title: "Health Chatbot",
     description:
       "Developed pixel-perfect React.js frontend screens and backend services with Python Flask. Integrated specialized libraries for processing health documents and chats and resolved technical issues affecting performance and user experience.",
     tags: ["React.js", "Python", "Flask", "AI / Document Processing"],
