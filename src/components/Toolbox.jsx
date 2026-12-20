@@ -18,8 +18,8 @@ function shuffled(n) {
 function layout(w, widths, seedOrder) {
   const pad = w < 640 ? 14 : 28;
   const avg = widths.reduce((t, x) => t + x, 0) / Math.max(1, widths.length);
-  const cols = Math.max(3, Math.min(9, Math.floor((w - pad * 2) / (avg + (w < 640 ? 18 : 48)))));
-  const rowH = w < 640 ? 76 : 96;
+  const cols = Math.max(3, Math.min(9, Math.floor((w - pad * 2) / (avg + (w < 640 ? 10 : 40)))));
+  const rowH = w < 640 ? 96 : 120;
   const cellW = (w - pad * 2) / cols;
   const n = widths.length;
   const rows = Math.ceil(n / cols);
@@ -87,9 +87,6 @@ export default function Toolbox() {
             return (
               <motion.div
                 key={label}
-                title={label}
-                aria-label={label}
-                role="img"
                 ref={(el) => (itemRefs.current[i] = el)}
                 drag
                 dragConstraints={boardRef}
@@ -100,10 +97,11 @@ export default function Toolbox() {
                 initial={false}
                 animate={{ x: p.x, y: p.y, rotate: p.rotate, opacity: ready ? 1 : 0 }}
                 transition={{ type: "spring", stiffness: 170, damping: 16, mass: 0.8, delay: ready ? (i % 8) * 0.015 : 0 }}
-                className="absolute left-0 top-0 grid h-14 w-14 cursor-grab select-none place-items-center rounded-2xl border border-line bg-sand shadow-sticker sm:h-16 sm:w-16"
+                className="absolute left-0 top-0 flex w-[78px] cursor-grab select-none flex-col items-center gap-1.5 rounded-2xl border border-line bg-sand px-1.5 pb-2 pt-3 shadow-sticker sm:w-24 sm:pt-3.5"
                 style={{ touchAction: "none" }}
               >
-                <Icon size={30} color={color} aria-hidden="true" />
+                <Icon size={28} color={color} aria-hidden="true" />
+                <span className="text-center text-[10.5px] font-medium leading-tight text-ink/85 sm:text-xs">{label}</span>
               </motion.div>
             );
           })}
