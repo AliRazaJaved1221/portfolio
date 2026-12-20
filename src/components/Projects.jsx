@@ -92,7 +92,7 @@ function ProjectCard({ p, i }) {
       whileHover={{ y: -6, transition: { duration: 0.3 } }}
       className="group flex flex-col rounded-3xl border border-line bg-cream p-3 shadow-card transition-[border-color,box-shadow] duration-300 hover:border-accent/40 hover:shadow-lift"
     >
-      <div className="aspect-[16/10]">
+      <div className="aspect-video">
         {projectImage(p.title) ? (
           <img src={projectImage(p.title)} alt={`${p.title} preview`} loading="lazy" className="h-full w-full rounded-2xl border border-line object-cover" />
         ) : (

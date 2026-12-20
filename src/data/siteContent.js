@@ -103,12 +103,12 @@ export const numbers = [
 // public/images/projects/ and add its file name here; projects without
 // one keep the drawn preview.
 export const projectImages = {
-  "Automation Builder": null,
-  "Airtable Automation Developer": null,
-  "QuickBooks Automated Reporting Pipeline": null,
-  "AI Agents": null,
-  "Health Chatbot": null,
-  "Online Pets Buying and Selling Store": null,
+  "Automation Builder": "automation-builder.webp",
+  "Airtable Automation Developer": "airtable-automation.webp",
+  "QuickBooks Automated Reporting Pipeline": "quickbooks-reporting.webp",
+  "AI Agents": "ai-agents.webp",
+  "Health Chatbot": "health-chatbot.webp",
+  "Online Pets Buying and Selling Store": "pets-store.webp",
 };
 export const projectImage = (title) =>
   projectImages[title] ? `${process.env.PUBLIC_URL}/images/projects/${projectImages[title]}` : null;
