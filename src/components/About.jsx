@@ -63,7 +63,7 @@ export default function About() {
   return (
     <section id="about" className="relative py-20 sm:py-28">
       <div className="container grid grid-cols-1 items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-        <motion.div {...reveal(0)} className="min-w-0">
+        <motion.div {...reveal(0)} className="hidden min-w-0 lg:block">
           <PolaroidStack />
         </motion.div>
 
