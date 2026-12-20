@@ -9,6 +9,7 @@ import Toolbox from "./components/Toolbox";
 import Numbers from "./components/Numbers";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import WhatsAppButton from "./components/WhatsAppButton";
 import useSmoothScroll from "./lib/useSmoothScroll";
 
 function App() {
@@ -28,6 +29,7 @@ function App() {
         <Contact />
       </main>
       <Footer />
+      <WhatsAppButton />
     </div>
   );
 }

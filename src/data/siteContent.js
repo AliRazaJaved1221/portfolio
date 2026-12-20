@@ -94,6 +94,7 @@ export const stickers = skillGroups.flatMap((g) => g.skills.map((s) => s.name));
 
 export const numbers = [
   { value: yearsShipping, suffix: "+", label: "Years of engineering" },
+  { value: 11, suffix: "", label: "International projects" },
   { value: stickers.length, suffix: "", label: "Tools in the toolbox" },
 ];
 

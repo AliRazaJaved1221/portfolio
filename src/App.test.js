@@ -47,6 +47,7 @@ test("renders every section of the portfolio", async () => {
   });
   expect(container.textContent).toContain("Selected work");
   expect(container.textContent).toContain("FalkorDB");
+  expect(container.querySelector('a[href^="https://wa.me/"]')).not.toBeNull();
   expect(container.textContent).toContain("Databiqs");
   act(() => root.unmount());
 });

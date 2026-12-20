@@ -47,7 +47,7 @@ export default function Numbers() {
     <section id="numbers" className="relative py-20 sm:py-28">
       <div className="container">
         <SectionTitle before="By the" highlight="numbers" center />
-        <div className="mx-auto mt-14 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-12">
+        <div className="mx-auto mt-14 grid max-w-4xl grid-cols-1 gap-x-6 gap-y-12 xs:grid-cols-3">
           {numbers.map((n, i) => (
             <Counter key={n.label} {...n} i={i} />
           ))}
