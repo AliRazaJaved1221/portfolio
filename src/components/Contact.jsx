@@ -25,14 +25,14 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="relative pb-16 pt-28 sm:pb-24 sm:pt-36">
+    <section id="contact" className="relative pb-16 pt-20 sm:pb-24 sm:pt-28">
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="relative grid grid-cols-1 rounded-[32px] border border-line bg-gradient-to-br from-cream via-cream to-sand px-6 py-12 shadow-lift sm:px-12 sm:py-14 lg:grid-cols-[1.2fr_0.8fr] lg:px-16"
+          className="relative grid grid-cols-1 overflow-hidden rounded-[32px] border border-line bg-gradient-to-br from-cream via-cream to-sand px-6 py-12 shadow-lift sm:px-12 sm:py-14 lg:grid-cols-[1.2fr_0.8fr] lg:px-16"
         >
           <div className="relative z-10 min-w-0">
             <span className="pill-label">Contact</span>
@@ -67,12 +67,12 @@ export default function Contact() {
             </div>
           </div>
 
-          <div className="relative mt-12 lg:mt-0">
-            {/* Phones: the photo sits under the text, flush with the banner's
-                bottom edge. Desktop: it stands at the bottom right and rises
-                above the banner's top edge. A soft glow sits behind it. */}
+          <div className="relative mt-10 flex items-end justify-center lg:mt-0">
+            {/* The photo stays inside the card: it sits on the card's bottom
+                edge (phones under the text, desktop on the right), sized so
+                it never rises past the top. A soft glow sits behind it. */}
             <div aria-hidden="true" className="absolute inset-x-0 bottom-[-3rem] top-0 rounded-full bg-[radial-gradient(closest-side,rgba(99,102,241,0.3),transparent)] sm:bottom-[-3.5rem]" />
-            <div className="relative mx-auto -mb-12 w-[min(80%,300px)] sm:-mb-14 lg:absolute lg:bottom-[-3.5rem] lg:left-1/2 lg:mb-0 lg:w-[400px] lg:-translate-x-1/2">
+            <div className="relative -mb-12 w-[min(62%,240px)] sm:-mb-14 lg:w-[min(100%,280px)]">
               <motion.img
                 src={images.contact}
                 alt=""
