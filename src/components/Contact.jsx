@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { FiCopy, FiCheck, FiGithub, FiLinkedin, FiMail, FiPhone } from "react-icons/fi";
 import { profile, images } from "../data/siteContent";
 import { Underline } from "./Doodles";
+import ContactForm from "./ContactForm";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -88,6 +89,7 @@ export default function Contact() {
             </div>
           </div>
         </motion.div>
+        <ContactForm />
       </div>
     </section>
   );
